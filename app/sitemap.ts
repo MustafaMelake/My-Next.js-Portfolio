@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         alternates: both(`/projects/${project.slug}`),
       }))
     ),
-    ...DEMOS.map((d) => ({
+    ...DEMOS.filter((d) => !d.external).map((d) => ({
       url: `${SITE_URL}${d.href}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
