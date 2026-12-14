@@ -5,6 +5,8 @@ const MessageSchema = new Schema({
   email: { type: String, required: true },
   subject: { type: String, required: true },
   message: { type: String, required: true },
+  /** Set from the dashboard once the owner has dealt with the message. */
+  read: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });
 

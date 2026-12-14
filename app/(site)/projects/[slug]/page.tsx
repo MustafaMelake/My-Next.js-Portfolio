@@ -13,17 +13,19 @@ import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { JsonLd } from "@/components/JsonLd";
 import { cn } from "@/lib/utils";
 import { SITE_URL, SITE_NAME, ogImageUrl } from "@/lib/site";
-import { PROJECTS, getProject, FRONTEND_STACK } from "@/lib/projects";
+import { FRONTEND_STACK } from "@/lib/projects";
+import { getPublicProject, getPublicProjects } from "@/lib/project-store";
 
 type Params = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return PROJECTS.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  const projects = await getPublicProjects();
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getPublicProject(slug);
   if (!project) return { title: "Project Not Found" };
 
   const url = `/projects/${project.slug}`;
@@ -64,7 +66,7 @@ function MetaRow({ label, value }: { label: string; value: string }) {
 
 export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = await getPublicProject(slug);
   if (!project) notFound();
 
   const jsonLd = {
@@ -78,7 +80,7 @@ export default async function ProjectPage({ params }: Params) {
     genre: project.category,
     keywords: project.tech.join(", "),
     image: project.gallery[0]
-      ? `${SITE_URL}${project.gallery[0].src}`
+      ? new URL(project.gallery[0].src, SITE_URL).toString()
       : undefined,
     author: {
       "@type": "Person",
@@ -142,30 +144,34 @@ export default async function ProjectPage({ params }: Params) {
             </dl>
 
             <div className="flex flex-col gap-3">
-              <Button asChild className="w-full gap-2 rounded-full">
-                <Link
-                  href={project.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {project.liveLink ? (
+                <Button asChild className="w-full gap-2 rounded-full">
+                  <Link
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink size={16} />
+                    {project.demo ? "Try the live demo" : "Visit the live site"}
+                  </Link>
+                </Button>
+              ) : null}
+              {project.codeLink ? (
+                <Button
+                  asChild
+                  variant="outline"
+                  className="w-full gap-2 rounded-full border-slate-300"
                 >
-                  <ExternalLink size={16} />
-                  Visit Live Site
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="w-full gap-2 rounded-full border-slate-300"
-              >
-                <Link
-                  href={project.codeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github size={16} />
-                  View Source
-                </Link>
-              </Button>
+                  <Link
+                    href={project.codeLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github size={16} />
+                    View Source
+                  </Link>
+                </Button>
+              ) : null}
             </div>
           </aside>
 

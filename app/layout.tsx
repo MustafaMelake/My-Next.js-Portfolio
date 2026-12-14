@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { SITE_URL, SITE_NAME, ANALYTICS_ENABLED, ogImageUrl } from "@/lib/site";
 
 const geistSans = Geist({
@@ -16,12 +14,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const HOME_TITLE = "Mustafa Melake — Next.js E-Commerce Engineer";
+const HOME_TITLE = "Mustafa Melake — Websites, Online Ordering & Online Stores";
 const HOME_DESCRIPTION =
-  "I build fast, secure, server-rendered online stores for MENA & Gulf businesses — Next.js, React, Prisma, PostgreSQL. Arabic / RTL ready.";
+  "I build online menus, ordering systems and online stores for restaurants, shops and service businesses, with a dashboard you control. Arabic and English.";
 const HOME_OG_IMAGE = ogImageUrl({
-  title: "Next.js e-commerce, correct to the cent.",
-  category: "Full-Stack E-Commerce Engineer",
+  title: "Websites that sell, with a dashboard you control.",
+  category: "Web Developer for Businesses",
 });
 
 export const metadata: Metadata = {
@@ -74,9 +72,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Navbar />
         {children}
-        <Footer />
         {ANALYTICS_ENABLED ? <Analytics /> : null}
       </body>
     </html>

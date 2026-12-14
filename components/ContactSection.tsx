@@ -11,7 +11,6 @@ import {
   MapPin,
   Send,
   Copy,
-  Database,
   CheckCircle2,
   CalendarDays,
 } from "lucide-react";
@@ -78,20 +77,17 @@ export default function ContactSection() {
                 </p>
                 <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-4">
                   READY TO <br />
-                  <span className="text-slate-300">SCALE?</span>
+                  <span className="text-slate-300">SELL ONLINE?</span>
                 </h2>
               </div>
 
               <p className="text-xl text-slate-600 max-w-md leading-relaxed">
-                Whether you&apos;re launching a new{" "}
+                Tell me about your restaurant, shop or business: what you sell, how many
+                branches, and how orders reach you today. I&apos;ll reply with{" "}
                 <strong className="font-semibold text-foreground">
-                  e-commerce store
-                </strong>{" "}
-                or hardening an existing one so the{" "}
-                <strong className="font-semibold text-foreground">
-                  money is always right
+                  what I&apos;d build and what it costs
                 </strong>
-                , I&apos;m here to help.
+                .
               </p>
 
               <div className="space-y-6 pt-4">
@@ -227,7 +223,7 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setFormData({ ...formData, subject: e.target.value })
                     }
-                    placeholder="What project are you thinking of?"
+                    placeholder="e.g. Online menu for my restaurant"
                     className="bg-slate-50 border-none h-12 focus-visible:ring-primary rounded-xl"
                   />
                 </div>
@@ -242,7 +238,7 @@ export default function ContactSection() {
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    placeholder="Describe your vision..."
+                    placeholder="What do you sell, how many branches, and how do orders reach you today?"
                     className="bg-slate-50 border-none min-h-[120px] focus-visible:ring-primary rounded-xl"
                   />
                 </div>
@@ -253,7 +249,7 @@ export default function ContactSection() {
                   className="w-full h-14 text-lg font-bold rounded-xl shadow-lg transition-all gap-2 group relative overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
-                    {isSubmitting ? "Syncing to Database..." : "Send Proposal"}
+                    {isSubmitting ? "Sending…" : "Send message"}
                     <Send
                       size={18}
                       className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
@@ -262,12 +258,6 @@ export default function ContactSection() {
                 </Button>
 
                 {/* Technical Trust Bar */}
-                <div className="flex items-center justify-center gap-2 opacity-40 pt-2">
-                  <Database size={12} />
-                  <p className="text-[10px] font-mono uppercase tracking-tighter">
-                    Powered by Next.js API & MongoDB via Prisma 7
-                  </p>
-                </div>
               </form>
             </Card>
           </FadeIn>

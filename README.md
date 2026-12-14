@@ -9,11 +9,25 @@ A professional, production-grade portfolio showcasing full-stack work, built wit
 ## ✨ Features
 
 - **Full-Stack Contact Pipeline** — a Next.js API route validates submissions with **Zod**, persists them to **MongoDB** via **Mongoose**, and sends a notification email through the **Resend API**.
-- **Interactive Skills Board** — drag-and-drop skill reordering powered by **dnd-kit**.
+- **Private dashboard (/admin)** — add, edit, hide, reorder and delete projects, and read contact-form messages. Projects live in **MongoDB**; changes go live instantly via tag-based cache invalidation, and the site falls back to the built-in list in `lib/projects.ts` if the database is unreachable.
 - **Motion & Micro-interactions** — scroll-reveal and hover animations via **Framer Motion**.
 - **Type-Safe by Design** — end-to-end **TypeScript**, with a shared `ContactPayload` type linking the form and the API.
 - **Accessible UI Primitives** — buttons, cards, inputs, and badges built on **Radix UI** (shadcn/ui) + **Tailwind CSS v4**.
 - **Responsive Architecture** — optimized for mobile, tablet, and desktop.
+
+---
+
+## 🔐 Dashboard setup
+
+Set these environment variables (in `.env.local` locally, and in Vercel → Settings → Environment Variables for production):
+
+| Variable | Required | What it does |
+| --- | --- | --- |
+| `MONGODB_URI` | yes | MongoDB connection string (projects + messages). |
+| `ADMIN_PASSWORD` | yes | Password for `/admin/login`. Use a long, unique one. Without it the dashboard stays off. |
+| `ADMIN_SESSION_SECRET` | no | Key that signs the login cookie. Defaults to one derived from the password, so changing the password signs you out everywhere. |
+
+The first time the dashboard or homepage reaches an empty database, it copies the built-in projects into it. After that, the dashboard is the source of truth.
 
 ---
 

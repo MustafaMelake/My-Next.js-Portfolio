@@ -59,6 +59,7 @@ export function ScreenshotGallery({
               >
                 <Image
                   src={shot.src}
+                  unoptimized={!shot.src.startsWith("/")}
                   alt={shot.caption}
                   fill
                   priority={i === 0}
@@ -107,6 +108,7 @@ export function ScreenshotGallery({
               <Image
                 key={current.src}
                 src={current.src}
+                unoptimized={!current.src.startsWith("/")}
                 alt={current.caption}
                 fill
                 sizes="(max-width: 1024px) 100vw, 1024px"

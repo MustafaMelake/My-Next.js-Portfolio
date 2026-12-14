@@ -45,41 +45,39 @@ export default function Footer() {
             <div className="flex gap-6">
               <SocialLink
                 href="https://github.com/MustafaMelake"
+                label="GitHub"
                 icon={<Github />}
               />
               <SocialLink
                 href="https://www.linkedin.com/in/mustafa-melake-002b37379/"
+                label="LinkedIn"
                 icon={<Linkedin />}
               />
               <SocialLink
                 href="mailto:mustafamelake@gmail.com"
+                label="Email"
                 icon={<Mail />}
               />
               <SocialLink
                 href="https://www.instagram.com/mustafamelake/"
+                label="Instagram"
                 icon={<Instagram />}
               />
             </div>
 
             <nav className="flex gap-8 text-sm font-bold uppercase tracking-widest text-slate-500">
-              <Link
-                href="/#about"
-                className="hover:text-black transition-colors"
-              >
+              <Link href="/#projects" className="hover:text-black transition-colors">
+                Work
+              </Link>
+              <Link href="/#services" className="hover:text-black transition-colors">
+                Services
+              </Link>
+              <Link href="/#about" className="hover:text-black transition-colors">
                 About
               </Link>
-              <Link
-                href="/#skills"
-                className="hover:text-black transition-colors"
-              >
-                Skills
-              </Link>
-              <Link
-                href="/#projects"
-                className="hover:text-black transition-colors"
-              >
-                Projects
-              </Link>
+              <a href="/MUSTAFA_MELAKE_CV.pdf" download className="hover:text-black transition-colors">
+                CV
+              </a>
             </nav>
           </div>
         </div>
@@ -104,11 +102,21 @@ export default function Footer() {
   );
 }
 
-function SocialLink({ href, icon }: { href: string; icon: React.ReactNode }) {
+function SocialLink({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  const external = href.startsWith("http");
   return (
     <Link
       href={href}
-      target="_blank"
+      aria-label={label}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="p-3 bg-black text-white rounded-full hover:scale-110 active:scale-95 transition-all shadow-xl hover:shadow-primary/20"
     >
       {React.cloneElement(icon as React.ReactElement<{ size?: number }>, {

@@ -62,6 +62,7 @@ export type Project = {
   tech: string[];
   liveLink: string;
   liveLabel: string;
+  /** Public repo link. Empty for client work with private code. */
   codeLink: string;
 };
 
@@ -77,15 +78,20 @@ export const FRONTEND_STACK = new Set([
   "Zustand",
 ]);
 
-export const PROJECTS: Project[] = [
+/**
+ * Starting content. The live site reads projects from MongoDB (managed in
+ * /admin); this list seeds an empty database and is the fallback whenever the
+ * database is unreachable, so the site never renders without work to show.
+ */
+export const SEED_PROJECTS: Project[] = [
   {
     slug: "ali-baba",
     title: "Ali Baba — Multi-Branch E-Commerce Platform",
-    category: "Full-Stack · E-Commerce",
-    role: "Full-Stack Engineer",
-    type: "Multi-Branch Commerce Platform",
+    category: "Bakery & Café · Multi-Branch",
+    role: "Designer & Developer",
+    type: "Online store and branch dashboard",
     tagline:
-      "A server-rendered, multi-branch e-commerce platform with a role-based admin console and a pure server-side discount engine.",
+      "One online store for a patisserie with several branches: each branch handles its own orders, and the owner sees every sale in one dashboard.",
     gallery: [
       {
         src: "/images/ali-baba-web.png",
@@ -107,13 +113,6 @@ export const PROJECTS: Project[] = [
       "Ali Baba is a production-grade e-commerce platform for a multi-branch patisserie business, pairing a customer storefront with a role-gated admin console. It's built entirely on the Next.js 16 App Router with React Server Components and Server Actions — every page renders fully populated on first load, with no client-side data-fetching layer.",
     businessProblem:
       "Running one online store across several physical branches usually means orders land at the wrong kitchen, managers can see each other's numbers, and the day's totals never quite add up — and every one of those is lost money or lost trust. The business needed a single system where each branch runs itself, prices can't be tampered with, and the revenue figures are simply correct.",
-    // TODO: fill in real, defensible numbers. Empty values stay hidden.
-    metrics: [
-      { value: "", label: "Branches on one platform" },
-      { value: "", label: "Access roles" },
-      { value: "", label: "Order lifecycle states" },
-      { value: "", label: "Products in catalog" },
-    ],
     protects: [
       {
         title: "You get paid the right amount, every time.",
@@ -165,11 +164,11 @@ export const PROJECTS: Project[] = [
   {
     slug: "rose-misk",
     title: "Rose Misk — Luxury Fragrance Storefront",
-    category: "Full-Stack · E-Commerce",
-    role: "Full-Stack Engineer",
-    type: "Luxury Fragrance Storefront",
+    category: "Perfume Brand · Online Store",
+    role: "Designer & Developer",
+    type: "Online store with admin dashboard",
     tagline:
-      "A security-hardened luxury fragrance storefront with server-authoritative pricing and a Vitest-tested commerce core.",
+      "A luxury perfume store with its own admin dashboard, where every price is checked on the server and the last bottle can only be sold once.",
     gallery: [
       {
         src: "/images/rose-misk.png",
@@ -191,13 +190,6 @@ export const PROJECTS: Project[] = [
       "Rose Misk is a full-stack storefront and admin dashboard for premium fragrances, built on the Next.js 16 App Router. Its defining trait is a layered security architecture where authentication and validation “live next to the data.”",
     businessProblem:
       "For a premium brand, a checkout that can be tricked into the wrong price — or that oversells stock it doesn't actually have — turns straight into refunds, chargebacks, and reputation damage. The business needed a storefront where the price a customer pays is always the price you set, the last item in stock can only be sold once, and the experience holds together even when the small details go wrong.",
-    // TODO: fill in real, defensible numbers. Empty values stay hidden.
-    metrics: [
-      { value: "", label: "Automated tests passing" },
-      { value: "", label: "Access roles" },
-      { value: "", label: "Order lifecycle states" },
-      { value: "", label: "Products in catalog" },
-    ],
     protects: [
       {
         title: "Checkout can't be gamed.",
@@ -238,95 +230,111 @@ export const PROJECTS: Project[] = [
     codeLink: "https://github.com/MustafaMelake/Rose-Misk-Store-E-commerce",
   },
   {
-    slug: "melake-landing",
-    title: "Melake — Animated Luxury Landing Page",
-    category: "Frontend · Motion Design",
-    role: "Frontend Engineer",
-    type: "Animated Landing Page",
+    slug: "bistro",
+    title: "Bistro — Restaurant Online Ordering",
+    category: "Restaurant · Online Ordering",
+    role: "Designer & Developer",
+    type: "Arabic ordering site for a 3-branch restaurant",
     demo: true,
     tagline:
-      "An animation-driven luxury landing page with twelve scroll-reactive sections and refined Framer Motion choreography.",
+      "An Arabic, mobile-first menu and ordering site that sends every order straight to the right branch — no phone tag, no lost Messenger chats.",
     gallery: [
       {
-        src: "/images/landing-page.png",
+        src: "/images/bistro-home.png",
         caption:
-          "The hero moment — scroll-choreographed motion built to set a premium first impression.",
+          "The first screen a hungry customer sees — the offer, the brand, and an order button, in Arabic.",
+      },
+      {
+        src: "/images/bistro-menu.png",
+        caption:
+          "The full menu with photos and prices, so customers choose without waiting for a reply.",
+      },
+      {
+        src: "/images/bistro-branches.png",
+        caption:
+          "Every branch with one-tap call and WhatsApp, so the order reaches the nearest kitchen.",
       },
     ],
     overview:
-      "A polished, single-page marketing site built with the Next.js App Router and React 19, showcasing scroll-driven motion design with Framer Motion across twelve independently animated sections.",
+      "A demo built for a fried-chicken restaurant with three branches in Menouf and Sers El Layan. It's an Arabic, right-to-left, mobile-first site: home, full menu with a cart, and a branch picker. The customer's order is sent to the chosen branch on WhatsApp, already written out.",
     businessProblem:
-      "Built to demonstrate that a marketing page can feel genuinely premium without tipping into gimmick. It's a study in restraint — twelve scroll-reactive sections, each animation earning its place — architected to stay fast, responsive, and accessible while still landing a strong first impression.",
-    sections: [
-      {
-        heading: "Approach",
-        body: "Twelve modular sections, each with its own entrance, stagger, and scroll-reactive motion, anchored by a scroll-aware navbar that hides on scroll-down and swaps a desktop mega-menu for a mobile drawer. UI primitives are built on shadcn/ui + Radix; type and imagery are optimized with next/font (Geist) and next/image.",
-      },
-      {
-        heading: "Highlights",
-        body: "Mobile-first responsive layouts, dark-mode-ready styling via Tailwind dark: variants, accessibility-conscious markup (aria attributes, semantic landmarks), and disciplined, orchestrated motion rather than scattered effects.",
-      },
-    ],
-    tech: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind v4",
-      "Framer Motion",
-      "shadcn/ui",
-    ],
-    liveLink: "https://animated-landing-page-xi-one.vercel.app/",
-    liveLabel: "animated-landing-page-xi-one.vercel.app",
-    codeLink: "https://github.com/MustafaMelake/Animated-LandingPage",
-  },
-  {
-    slug: "storyflow",
-    title: "StoryFlow — Full-Stack CMS & Blog",
-    category: "Full-Stack · CMS",
-    role: "Full-Stack Engineer",
-    type: "CMS & Blogging Platform",
-    demo: true,
-    tagline:
-      "A role-based blogging and content-management platform pairing a fast public reading experience with a full authoring dashboard.",
-    gallery: [
-      {
-        src: "/images/storyflow-blog.png",
-        caption:
-          "The reading experience — server-side search over a fast, streaming article feed.",
-      },
-    ],
-    overview:
-      "StoryFlow pairs a public reading experience with a role-based dashboard for authoring and administration, built on the Next.js 16 App Router and React 19 with the React Compiler enabled.",
-    businessProblem:
-      "Built to explore a hard architectural trade-off: content platforms usually force a choice between a fast, clean reading experience and a capable authoring workflow. StoryFlow demonstrates serving both from one codebase — streaming reads for visitors, a full role-based dashboard for authors — without shipping unnecessary JavaScript to either.",
-    // TODO: fill in real, defensible numbers. Empty values stay hidden.
-    metrics: [
-      { value: "", label: "Contributor roles" },
-      { value: "", label: "OAuth sign-in options" },
-      { value: "", label: "Post lifecycle states" },
-    ],
+      "Most local restaurants take orders through Facebook Messenger and phone calls. Customers wait for someone to send the menu, ask about prices one by one, and give up when nobody answers during the rush. Orders for one branch land at another. This demo shows the restaurant what it looks like when the menu, the prices and the order button are always there.",
     protects: [
       {
-        title: "Publishing without a developer in the loop.",
-        body: "Architected so authors and editors manage posts, drafts, and publishing from a dashboard via Server Actions — no code, no redeploy.",
+        title: "No order lost in the inbox.",
+        body: "The customer picks items and a branch, and the order arrives on that branch's WhatsApp fully written: items, quantities and total.",
       },
       {
-        title: "Role-based access, enforced on the server.",
-        body: "A three-tier model — reader, author, admin — demonstrates contributors who can write without ever reaching settings or other users' accounts.",
+        title: "Your menu answers the questions.",
+        body: "Photos, prices and today's offer are on the page, so staff stop typing the same price list a hundred times a day.",
       },
       {
-        title: "A reading experience built to stay fast.",
-        body: "Route-level streaming with no layout shift and one-tap Google/GitHub sign-in, built to keep readers engaged rather than waiting.",
+        title: "Built for the phone in their hand.",
+        body: "Arabic, right-to-left and designed for mobile first, because that is where your customers order from.",
+      },
+    ],
+    sections: [
+      {
+        heading: "How it's built",
+        body: "Next.js App Router with server-rendered Arabic pages and Arabic web fonts, a small client-side cart, and WhatsApp deep links per branch. No database is needed to start; a full order dashboard can be added when the restaurant is ready.",
+      },
+    ],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Zustand"],
+    liveLink: "https://bistro-demo-seven.vercel.app",
+    liveLabel: "bistro-demo-seven.vercel.app",
+    codeLink: "",
+  },
+  {
+    slug: "dentnord",
+    title: "Dentnord — Dental Lab Platform",
+    category: "B2B Platform · Healthcare",
+    role: "Sole designer & engineer",
+    type: "Marketing site, dentist portal and admin dashboard",
+    tagline:
+      "A bilingual platform for a Danish dental-implant lab: dentists send cases online, track them, and approve the 3D plan — and the lab runs everything from one dashboard.",
+    gallery: [
+      {
+        src: "/images/dentnord-home.png",
+        caption:
+          "The lab's new home page — a clear pitch to dentists with one action: submit a case.",
+      },
+      {
+        src: "/images/dentnord-services.png",
+        caption:
+          "Every service the lab sells, with content the lab edits itself — no developer needed.",
+      },
+      {
+        src: "/images/dentnord-planning.png",
+        caption:
+          "Service pages that explain the process, in Danish and English.",
+      },
+    ],
+    overview:
+      "Dentnord makes custom surgical guides for dental implants and sells to dentists across Denmark. I replaced a static site that kept going down with one platform: a premium marketing site, a private portal where dentists upload scans and follow each case, and an admin dashboard where the lab moves cases forward, messages dentists and edits every word on the site.",
+    businessProblem:
+      "The lab's old website was a static page on a server that kept running out of space and going offline. Dentists had no way to send a case or see where it was, so everything ran over email, with large scan files and a lot of back-and-forth. Every slow reply was a dentist who might send the next case to another lab.",
+    protects: [
+      {
+        title: "Dentists send cases without emailing you.",
+        body: "They sign up, upload scans up to 2 GB each, and the upload resumes by itself if the connection drops.",
+      },
+      {
+        title: "Everyone knows where each case is.",
+        body: "Each case moves through clear stages, and the dentist reviews and approves the 3D plan in the browser before anything is produced.",
+      },
+      {
+        title: "Patient data stays private.",
+        body: "Built to EU GDPR rules: data stored in the EU, files only reachable through short-lived links, and the admin protected with two-factor sign-in.",
       },
     ],
     sections: [
       {
         heading: "Architecture & Approach",
-        body: "The reading side uses SEO-friendly server-side search and pagination over URL params, streaming skeletons, and efficient Prisma queries with _count aggregation. The authoring side runs entirely on Server Actions for content CRUD, published/draft toggling, and role management across a three-tier RBAC model.",
+        body: "Next.js 16 with Server Actions, PostgreSQL on Neon (EU) through Prisma, and Cloudflare R2 for files. Scans upload straight from the browser to storage with signed multipart URLs, so the server never carries the bytes. Every case status change runs through one state machine inside a database transaction, with an audit trail.",
       },
       {
-        heading: "Highlights",
-        body: "React Compiler automatic memoization, route-level streaming that eliminates layout shift, per-user likes and comments, reading-progress and reading-time features, and Better Auth with Google + GitHub OAuth.",
+        heading: "Engineering Highlights",
+        body: "In-browser 3D viewer for STL/PLY/OBJ models (React Three Fiber), bilingual routing with next-intl, tag-based cache invalidation so content edits go live instantly, Better Auth with roles and admin 2FA, strict security headers, and Playwright end-to-end tests.",
       },
     ],
     tech: [
@@ -337,13 +345,11 @@ export const PROJECTS: Project[] = [
       "Prisma 7",
       "PostgreSQL",
       "Better Auth",
+      "Three.js",
+      "Cloudflare R2",
     ],
-    liveLink: "https://next16-prisma-blog.vercel.app",
-    liveLabel: "next16-prisma-blog.vercel.app",
-    codeLink: "https://github.com/MustafaMelake/next16-prisma-blog",
+    liveLink: "https://dentnord.vercel.app",
+    liveLabel: "dentnord.vercel.app",
+    codeLink: "",
   },
 ];
-
-export function getProject(slug: string): Project | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
-}
