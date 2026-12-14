@@ -1,7 +1,15 @@
 import { unstable_cache } from "next/cache";
 import { connectToDatabase } from "@/lib/mongodb";
 import ProjectModel, { type ProjectDoc } from "@/lib/models/Project";
-import { SEED_PROJECTS, type Project } from "@/lib/projects";
+import mongoose from "mongoose";
+import {
+  RETIRED_SLUGS,
+  SEED_PROJECTS,
+  SEED_REVISION,
+  localizeProject,
+  type Project,
+} from "@/lib/projects";
+import type { Lang } from "@/lib/i18n";
 
 /** Cache tag for everything the public site reads about projects. */
 export const PROJECTS_TAG = "projects";
@@ -33,16 +41,37 @@ function toPublic(p: AdminProject): Project {
 }
 
 /**
- * Fill an empty collection with the built-in projects, once. Safe to call on
- * every read: it only writes when there is nothing there yet.
+ * Fill an empty collection with the built-in projects, once. When the
+ * built-in copy changes (SEED_REVISION), rewrite those projects once by slug,
+ * keeping their visibility, and hide the retired ones. Safe to call on every
+ * read: it only writes when something is out of date.
  */
 export async function seedIfEmpty(): Promise<void> {
   await connectToDatabase();
+  const meta = mongoose.connection.collection<{ _id: string; revision: number }>("site_meta");
   const count = await ProjectModel.estimatedDocumentCount();
-  if (count > 0) return;
-  await ProjectModel.insertMany(
-    SEED_PROJECTS.map((p, i) => ({ ...p, visible: true, order: i }))
+  if (count === 0) {
+    await ProjectModel.insertMany(
+      SEED_PROJECTS.map((p, i) => ({ ...p, visible: true, order: i }))
+    );
+    await meta.updateOne({ _id: "seed" }, { $set: { revision: SEED_REVISION } }, { upsert: true });
+    return;
+  }
+
+  const applied = (await meta.findOne({ _id: "seed" }))?.revision ?? 1;
+  if (applied >= SEED_REVISION) return;
+
+  await ProjectModel.updateMany({ slug: { $in: RETIRED_SLUGS } }, { $set: { visible: false } });
+  await Promise.all(
+    SEED_PROJECTS.map((p, i) =>
+      ProjectModel.updateOne(
+        { slug: p.slug },
+        { $set: { ...p, order: i }, $setOnInsert: { visible: true } },
+        { upsert: true }
+      )
+    )
   );
+  await meta.updateOne({ _id: "seed" }, { $set: { revision: SEED_REVISION } }, { upsert: true });
 }
 
 /** Every project, hidden ones included, in homepage order. Dashboard only. */
@@ -74,21 +103,26 @@ const getCachedPublicProjects = unstable_cache(
       .lean<LeanProject[]>();
     return docs.map((d) => toPublic(toProject(d)));
   },
-  ["public-projects"],
+  ["public-projects-v2"],
   { tags: [PROJECTS_TAG], revalidate: 3600 }
 );
 
-export async function getPublicProjects(): Promise<Project[]> {
+export async function getPublicProjects(lang: Lang = "en"): Promise<Project[]> {
+  let projects: Project[];
   try {
-    return await getCachedPublicProjects();
+    projects = await getCachedPublicProjects();
   } catch (error) {
     // Not cached: the next request tries the database again.
     console.error("Projects: database unavailable, using built-in list.", error);
-    return SEED_PROJECTS;
+    projects = SEED_PROJECTS;
   }
+  return projects.map((p) => localizeProject(p, lang));
 }
 
-export async function getPublicProject(slug: string): Promise<Project | undefined> {
-  const projects = await getPublicProjects();
+export async function getPublicProject(
+  slug: string,
+  lang: Lang = "en"
+): Promise<Project | undefined> {
+  const projects = await getPublicProjects(lang);
   return projects.find((p) => p.slug === slug);
 }

@@ -49,6 +49,8 @@ const ProjectSchema = new Schema<ProjectDoc>(
     liveLink: { type: String, default: "" },
     liveLabel: { type: String, default: "" },
     codeLink: { type: String, default: "" },
+    // Arabic copy (same shape as the English fields). Edited in code for now.
+    ar: { type: Schema.Types.Mixed, default: undefined },
     visible: { type: Boolean, default: true, index: true },
     order: { type: Number, default: 0, index: true },
   },

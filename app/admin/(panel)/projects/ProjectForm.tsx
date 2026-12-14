@@ -140,7 +140,7 @@ export function ProjectForm({
         <Field
           name="slug"
           label="URL name"
-          hint={`The project page lives at /projects/${slug || "your-name"}`}
+          hint={`The project page lives at /en/projects/${slug || "your-name"}`}
           errors={fe.slug}
         >
           <input

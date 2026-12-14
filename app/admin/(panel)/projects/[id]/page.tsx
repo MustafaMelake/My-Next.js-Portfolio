@@ -32,7 +32,7 @@ export default async function EditProjectPage({ params }: Props) {
         <h1 className="text-3xl font-bold tracking-tight">Edit {project.title}</h1>
         {project.visible ? (
           <Link
-            href={`/projects/${project.slug}`}
+            href={`/en/projects/${project.slug}`}
             target="_blank"
             className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900"
           >

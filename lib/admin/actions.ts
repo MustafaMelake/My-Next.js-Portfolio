@@ -85,7 +85,7 @@ export async function logout(): Promise<void> {
 /** Refresh every public page that shows projects. */
 function refreshPublicSite() {
   updateTag(PROJECTS_TAG);
-  revalidatePath("/", "layout");
+  revalidatePath("/[lang]", "layout");
 }
 
 /** Create (no id) or update (id) a project from the editor form. */

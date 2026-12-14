@@ -17,11 +17,14 @@ import {
 } from "lucide-react";
 import { FadeIn } from "./FadeIn";
 import { primaryContact } from "@/lib/site";
-
-const contact = primaryContact();
+import { getDict, type Lang } from "@/lib/i18n";
 import type { ContactPayload } from "@/lib/validation/contact";
 
-export default function ContactSection() {
+export default function ContactSection({ lang }: { lang: Lang }) {
+  const t = getDict(lang).contact;
+  const contact = primaryContact(lang);
+  const [error, setError] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState<ContactPayload>({
     name: "",
     email: "",
@@ -33,14 +36,16 @@ export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false); // New state for success UI
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("mustafamelake@gmail.com");
-    // ممكن تستخدم toast هنا لو عندك shadcn/ui toast
-    alert("Email copied to clipboard!");
+    void navigator.clipboard.writeText("mustafamelake@gmail.com").then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(false);
 
     try {
       const response = await fetch("/api/contact", {
@@ -54,10 +59,11 @@ export default function ContactSection() {
         setFormData({ name: "", email: "", subject: "", message: "" });
         setTimeout(() => setSubmitted(false), 5000); // Reset after 5s
       } else {
-        alert("Something went wrong. Please check your connection.");
+        setError(true);
       }
     } catch (error) {
       console.error("Submission error:", error);
+      setError(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -66,48 +72,44 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-24 relative overflow-hidden bg-slate-50/30"
+      className="relative scroll-mt-20 overflow-hidden bg-slate-50/30 py-24"
     >
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* LEFT SIDE: INSPIRATION */}
-          <FadeIn direction="right">
+          <FadeIn direction="up">
             <div className="space-y-8">
               <div>
-                <p className="text-primary font-mono font-bold tracking-widest uppercase mb-2 flex items-center gap-2">
-                  <span className="w-8 h-[2px] bg-primary inline-block"></span>
-                  Get In Touch
+                <p className="mb-2 flex items-center gap-2 font-bold text-primary">
+                  <span className="inline-block h-[2px] w-8 bg-primary"></span>
+                  {t.label}
                 </p>
                 <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] mb-4">
-                  READY TO <br />
-                  <span className="text-slate-300">SELL ONLINE?</span>
+                  {t.title1} <br />
+                  <span className="text-slate-300">{t.title2}</span>
                 </h2>
               </div>
 
               <p className="text-xl text-slate-600 max-w-md leading-relaxed">
-                Tell me about your restaurant, shop or business: what you sell, how many
-                branches, and how orders reach you today. I&apos;ll reply with{" "}
-                <strong className="font-semibold text-foreground">
-                  what I&apos;d build and what it costs
-                </strong>
-                .
+                {t.intro1}
+                <strong className="font-semibold text-foreground">{t.introStrong}</strong>.
               </p>
 
               <div className="space-y-6 pt-4">
                 <button
                   type="button"
                   onClick={copyEmail}
-                  aria-label="Copy email address to clipboard"
-                  className="flex w-full items-center gap-5 group cursor-pointer text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  aria-label={t.copyAria}
+                  className="flex w-full items-center gap-5 group cursor-pointer text-start rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="p-4 bg-white shadow-xl rounded-2xl group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:-translate-y-1">
                     <Mail size={24} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
-                      Email Me
+                    <p className="text-xs font-bold text-slate-500">
+                      {copied ? t.copied : t.emailLabel}
                     </p>
-                    <p className="text-xl font-bold flex items-center gap-2 group-hover:text-primary transition-colors">
+                    <p dir="ltr" className="text-xl font-bold flex items-center gap-2 group-hover:text-primary transition-colors">
                       mustafamelake@gmail.com
                       <Copy
                         size={16}
@@ -122,13 +124,13 @@ export default function ContactSection() {
                     <MapPin size={24} />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">
-                      Location
+                    <p className="text-xs font-bold text-slate-500">
+                      {t.locationLabel}
                     </p>
                     <p className="text-xl font-bold">
-                      Cairo, Egypt{" "}
+                      {t.location}{" "}
                       <span className="text-slate-500 font-medium">
-                        | Remote Worldwide
+                        {t.locationExtra}
                       </span>
                     </p>
                   </div>
@@ -138,7 +140,7 @@ export default function ContactSection() {
           </FadeIn>
 
           {/* RIGHT SIDE: THE FORM */}
-          <FadeIn direction="left" delay={0.2}>
+          <FadeIn direction="up" delay={0.2}>
             <Card className="p-8 md:p-10 bg-white shadow-2xl rounded-[2rem] border-none relative overflow-hidden">
               {/* Success Overlay */}
               {submitted && (
@@ -150,10 +152,8 @@ export default function ContactSection() {
                   className="absolute inset-0 bg-white/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center text-center p-6"
                 >
                   <CheckCircle2 size={64} className="text-green-500 mb-4" />
-                  <h3 className="text-2xl font-bold">Message Received!</h3>
-                  <p className="text-slate-600 mt-2">
-                    I&apos;ll get back to you within 24 hours.
-                  </p>
+                  <h3 className="text-2xl font-bold">{t.sentTitle}</h3>
+                  <p className="text-slate-600 mt-2">{t.sentBody}</p>
                 </motion.div>
               )}
 
@@ -176,9 +176,7 @@ export default function ContactSection() {
                 </Button>
                 <div className="mt-6 flex items-center gap-4">
                   <span className="h-px flex-1 bg-slate-200" />
-                  <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                    or send a message
-                  </span>
+                  <span className="text-xs font-medium text-slate-500">{t.or}</span>
                   <span className="h-px flex-1 bg-slate-200" />
                 </div>
               </div>
@@ -186,23 +184,20 @@ export default function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">
-                      Name
-                    </label>
+                    <label htmlFor="c-name" className="ms-1 text-xs font-bold text-slate-500">{t.name}</label>
                     <Input
                       required
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
                       }
-                      placeholder="Enter your name"
+                      id="c-name"
+                      placeholder={t.namePh}
                       className="bg-slate-50 border-none h-12 focus-visible:ring-primary rounded-xl"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">
-                      Email
-                    </label>
+                    <label htmlFor="c-email" className="ms-1 text-xs font-bold text-slate-500">{t.email}</label>
                     <Input
                       required
                       type="email"
@@ -210,6 +205,8 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
                       }
+                      id="c-email"
+                      dir="ltr"
                       placeholder="email@example.com"
                       className="bg-slate-50 border-none h-12 focus-visible:ring-primary rounded-xl"
                     />
@@ -217,31 +214,29 @@ export default function ContactSection() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">
-                    Subject
-                  </label>
+                  <label htmlFor="c-subject" className="ms-1 text-xs font-bold text-slate-500">{t.subject}</label>
                   <Input
                     required
                     value={formData.subject}
                     onChange={(e) =>
                       setFormData({ ...formData, subject: e.target.value })
                     }
-                    placeholder="e.g. Online menu for my restaurant"
+                    id="c-subject"
+                    placeholder={t.subjectPh}
                     className="bg-slate-50 border-none h-12 focus-visible:ring-primary rounded-xl"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">
-                    Message
-                  </label>
+                  <label htmlFor="c-message" className="ms-1 text-xs font-bold text-slate-500">{t.message}</label>
                   <Textarea
                     required
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    placeholder="What do you sell, how many branches, and how do orders reach you today?"
+                    id="c-message"
+                    placeholder={t.messagePh}
                     className="bg-slate-50 border-none min-h-[120px] focus-visible:ring-primary rounded-xl"
                   />
                 </div>
@@ -252,15 +247,17 @@ export default function ContactSection() {
                   className="w-full h-14 text-lg font-bold rounded-xl shadow-lg transition-all gap-2 group relative overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
-                    {isSubmitting ? "Sending…" : "Send message"}
+                    {isSubmitting ? t.sending : t.send}
                     <Send
                       size={18}
-                      className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                      className="group-hover:-translate-y-1 transition-transform rtl:-scale-x-100"
                     />
                   </span>
                 </Button>
 
-                {/* Technical Trust Bar */}
+                {error ? (
+                  <p role="alert" className="text-sm font-medium text-red-600">{t.error}</p>
+                ) : null}
               </form>
             </Card>
           </FadeIn>

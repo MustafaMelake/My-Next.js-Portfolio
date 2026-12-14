@@ -6,22 +6,20 @@ import { ProjectThumbnail } from "./ProjectThumbnail";
 import { DemoBadge } from "./DemoBadge";
 import type { Project } from "@/lib/projects";
 import { primaryContact } from "@/lib/site";
+import { getDict, type Lang } from "@/lib/i18n";
 
-const contact = primaryContact();
-
-export default function ProjectsSection({ projects }: { projects: Project[] }) {
+export default function ProjectsSection({ projects, lang }: { projects: Project[]; lang: Lang }) {
+  const t = getDict(lang);
+  const contact = primaryContact(lang);
   return (
-    <section id="projects" className="relative overflow-hidden py-24">
+    <section id="work" className="relative scroll-mt-20 overflow-hidden py-24">
       <div className="container mx-auto px-6">
         <FadeIn direction="up">
           <div className="mb-16 max-w-2xl">
             <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
-              Work you can try right now
+              {t.work.title}
             </h2>
-            <p className="mt-4 text-lg leading-relaxed text-slate-600">
-              Open them on your phone, place a test order, and see how it would feel
-              for your customers.
-            </p>
+            <p className="mt-4 text-lg leading-relaxed text-slate-600">{t.work.intro}</p>
           </div>
         </FadeIn>
 
@@ -30,18 +28,18 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
             <FadeIn key={project.slug} direction="up" delay={(index % 2) * 0.1}>
               <article>
                 <Link
-                  href={`/projects/${project.slug}`}
+                  href={`/${lang}/projects/${project.slug}`}
                   className="group block rounded-[2rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
                 >
                   <div className="rounded-[2rem] p-3 ring-1 ring-slate-200 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-slate-300/50 md:p-4">
                     <ProjectThumbnail
                       src={project.gallery[0]?.src}
-                      alt={`${project.title} screenshot`}
+                      alt=""
                       title={project.title}
                       slug={project.slug}
                       priority={index < 2}
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="aspect-[4/3] rounded-[1.4rem]"
+                      className="aspect-[16/10] rounded-[1.4rem]"
                       imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
@@ -49,7 +47,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
                   <div className="mt-6 px-1">
                     <div className="mb-2 flex items-center gap-2">
                       <p className="text-sm text-slate-500">{project.category}</p>
-                      {project.demo ? <DemoBadge /> : null}
+                      {project.demo ? <DemoBadge label={t.demoBadge} /> : null}
                     </div>
                     <h3 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 transition-colors group-hover:text-primary md:text-3xl">
                       {project.title}
@@ -62,10 +60,10 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 px-1 text-sm font-semibold">
                   <Link
-                    href={`/projects/${project.slug}`}
+                    href={`/${lang}/projects/${project.slug}`}
                     className="text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900"
                   >
-                    How it works
+                    {t.work.howItWorks}
                   </Link>
                   {project.liveLink ? (
                     <a
@@ -74,9 +72,9 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
                     >
-                      {project.demo ? "Try the demo" : "Open the live site"}
-                      <ArrowUpRight size={15} aria-hidden />
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      {project.demo ? t.project.tryDemo : t.work.openLive}
+                      <ArrowUpRight size={15} aria-hidden className="rtl:-scale-x-100" />
+                      <span className="sr-only">{t.work.newTab}</span>
                     </a>
                   ) : null}
                 </div>
@@ -88,12 +86,9 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
         <FadeIn direction="up">
           <div className="mt-24 flex flex-col items-center gap-5 rounded-[2rem] bg-slate-900 px-6 py-14 text-center text-white">
             <p className="max-w-xl text-2xl font-bold tracking-tight md:text-3xl">
-              Want one like this for your business?
+              {t.work.ctaTitle}
             </p>
-            <p className="max-w-md text-slate-300">
-              Tell me what you sell and how orders reach you today. I&apos;ll reply with
-              what I&apos;d build and what it costs.
-            </p>
+            <p className="max-w-md text-slate-300">{t.work.ctaBody}</p>
             <Button asChild size="lg" variant="secondary" className="mt-2 rounded-full px-8">
               <Link
                 href={contact.href}

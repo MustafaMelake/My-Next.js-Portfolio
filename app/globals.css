@@ -128,3 +128,8 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Arabic script is joined: letter-spacing breaks the joins, so drop it. */
+html[dir="rtl"] body * {
+  letter-spacing: normal !important;
+}

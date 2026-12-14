@@ -1,3 +1,5 @@
+import { getDict, type Lang } from "@/lib/i18n";
+
 /**
  * Central site configuration. Values come from environment variables so they
  * can be changed per-deployment without touching code; each has a safe default
@@ -83,8 +85,21 @@ export const WHATSAPP_URL = WHATSAPP_NUMBER
  * The main "talk to me" action: WhatsApp when configured (how local business
  * owners prefer to talk), otherwise the booking link, otherwise #contact.
  */
-export function primaryContact(): { href: string; label: string; external: boolean; whatsapp: boolean } {
-  if (WHATSAPP_URL) return { href: WHATSAPP_URL, label: "Chat on WhatsApp", external: true, whatsapp: true };
-  if (HAS_BOOKING) return { href: BOOKING_URL, label: "Book a call", external: true, whatsapp: false };
-  return { href: "/#contact", label: "Send me a message", external: false, whatsapp: false };
+export function primaryContact(lang: Lang = "en"): {
+  href: string;
+  label: string;
+  external: boolean;
+  whatsapp: boolean;
+} {
+  const t = getDict(lang).contactAction;
+  if (WHATSAPP_URL) return { href: WHATSAPP_URL, label: t.whatsapp, external: true, whatsapp: true };
+  if (HAS_BOOKING) return { href: BOOKING_URL, label: t.booking, external: true, whatsapp: false };
+  return { href: `/${lang}#contact`, label: t.message, external: false, whatsapp: false };
+}
+
+/** wa.me link with a custom message, falling back to the general one. */
+export function whatsappWith(message: string): string {
+  return WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+    : WHATSAPP_URL;
 }
