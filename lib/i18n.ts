@@ -44,9 +44,11 @@ const en = {
     since: "/ Building since 2024",
   },
   demos: {
-    title: "Ready-made websites. Try one, then get yours.",
+    title: "Full websites with a dashboard. Try one, then get yours.",
     intro:
-      "Each one is a complete, working website. Open it on your phone, add something to the cart and send a test order. Yours gets your name, your photos, your menu and your colours.",
+      "Each one is a complete, working system: the site your customers order from, and the dashboard where you see every order, every sale and every branch. Open one on your phone and place a test order. Yours gets your name, your photos, your menu and your colours.",
+    demoNote: "Demo with a made-up brand",
+    newTab: " (opens in a new tab)",
     tryIt: "Open the demo",
     ask: "Ask for the price",
     included: "What you get",
@@ -209,9 +211,11 @@ const ar: Dict = {
     since: "/ شغّال من 2024",
   },
   demos: {
-    title: "مواقع جاهزة. جرّبها، وخد زيها لشغلك.",
+    title: "مواقع كاملة بلوحة تحكم. جرّبها، وخد زيها لشغلك.",
     intro:
-      "كل واحد فيهم موقع كامل وشغّال. افتحه من موبايلك، حط حاجة في السلة وابعت أوردر تجريبي. موقعك هيبقى باسمك وصورك ومنيوك وألوانك.",
+      "كل واحد فيهم سيستم كامل وشغّال: الموقع اللي عميلك بيطلب منه، ولوحة التحكم اللي بتشوف فيها كل أوردر وكل مبيعات وكل فرع. افتحه من موبايلك وابعت أوردر تجريبي. موقعك هيبقى باسمك وصورك ومنيوك وألوانك.",
+    demoNote: "ديمو باسم وهمي",
+    newTab: " (بيفتح في تاب جديدة)",
     tryIt: "افتح الموقع",
     ask: "اسأل عن السعر",
     included: "هتاخد إيه",
