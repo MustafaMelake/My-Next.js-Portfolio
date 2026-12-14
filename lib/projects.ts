@@ -107,99 +107,18 @@ export function localizeProject(p: Project, lang: "en" | "ar"): Project {
  * built-in projects in the database once (matched by slug), keeping each
  * project's visibility, and hides the retired ones below.
  */
-export const SEED_REVISION = 3;
+export const SEED_REVISION = 4;
 
 /** Projects that were on the site before and are now hidden (not deleted). */
 export const RETIRED_SLUGS = ["patisserie", "bistro", "ali-baba"];
 
 /**
  * Starting content: client work only. The ready-made website demos live in
- * lib/demos.ts. The live site reads projects from MongoDB (managed in
+ * lib/demos.ts. The live site reads projects from the database (managed in
  * /admin); this list seeds an empty database and is the fallback whenever the
  * database is unreachable, so the site never renders without work to show.
  */
 export const SEED_PROJECTS: Project[] = [
-  {
-    slug: "rose-misk",
-    title: "Rose Misk — Perfume Store",
-    category: "Perfume Brand · Online Store",
-    role: "Design & development",
-    type: "Online store",
-    tagline:
-      "A full perfume store: customers pick a scent and a bottle size, pay at checkout and follow their order, while the owner runs stock, offers and orders from one dashboard.",
-    gallery: [
-      {
-        src: "/images/rose-home.webp",
-        caption: "The home page leads with new arrivals and best sellers.",
-      },
-      {
-        src: "/images/rose-fragrances.webp",
-        caption: "The whole collection, filtered by men, women, unisex, niche or designer.",
-      },
-      {
-        src: "/images/rose-product.webp",
-        caption: "Each perfume has its own page with sizes, prices and customer reviews.",
-      },
-    ],
-    overview:
-      "Rose Misk sells inspired perfumes across Egypt. The store has a page for every perfume with 30, 50 and 100 ml sizes, customer accounts, a cart and checkout, and an orders page where buyers follow what they bought. Behind it is a dashboard where the owner adds perfumes, changes prices, tracks stock, runs promotions and approves reviews.",
-    businessProblem:
-      "Selling through Instagram posts and DMs meant answering the same price question all day, losing track of orders, and no way to see what sells. The brand needed a real shop that takes orders by itself and a simple way to run it.",
-    protects: [
-      {
-        title: "Orders come in on their own.",
-        body: "Customers choose a size, see the price and check out without a single message to the owner.",
-      },
-      {
-        title: "The owner runs it from one place.",
-        body: "Products, stock, promotions, orders, users and reviews, all in one dashboard that works on a phone.",
-      },
-      {
-        title: "The brand looks premium.",
-        body: "A clean black and gold store with a dark mode, made for a perfume house, not a generic template.",
-      },
-    ],
-    sections: [
-      {
-        heading: "What the owner got",
-        body: "A store to link from Instagram and Facebook, accounts so customers come back, and a dashboard that shows every order and what's running low.",
-      },
-      {
-        heading: "How it's built",
-        body: "Next.js with server-rendered pages, a PostgreSQL database through Prisma, secure sign-in with email verification, and image uploads for new perfumes.",
-      },
-    ],
-    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Better Auth"],
-    liveLink: "https://rose-misk.vercel.app",
-    liveLabel: "rose-misk.vercel.app",
-    codeLink: "",
-    ar: {
-      title: "روز مسك — متجر عطور",
-      category: "براند عطور · متجر أونلاين",
-      role: "تصميم وتنفيذ",
-      type: "متجر أونلاين",
-      tagline:
-        "متجر عطور كامل: العميل بيختار الريحة والحجم ويطلب ويتابع أوردره، وصاحب البراند بيدير المخزون والعروض والطلبات من داشبورد واحدة.",
-      captions: [
-        "الصفحة الرئيسية بتبدأ بالجديد والأكتر مبيعًا.",
-        "كل العطور، مع فلاتر رجالي وحريمي ويونيسكس ونيش وديزاينر.",
-        "كل عطر ليه صفحة فيها الأحجام والأسعار وتقييمات العملاء.",
-      ],
-      overview:
-        "روز مسك براند بيبيع عطور مستوحاة في كل مصر. المتجر فيه صفحة لكل عطر بأحجام 30 و50 و100 مل، وحسابات للعملاء، وسلة ودفع، وصفحة طلبات العميل يتابع منها أوردره. ووراه داشبورد صاحب البراند بيضيف منها العطور ويغيّر الأسعار ويتابع المخزون ويعمل عروض ويوافق على التقييمات.",
-      businessProblem:
-        "البيع من بوستات إنستجرام والرسايل كان معناه إنك ترد على سؤال «بكام؟» طول اليوم، والطلبات بتضيع، ومفيش أي طريقة تعرف إيه اللي بيتباع. البراند كان محتاج متجر حقيقي ياخد الأوردرات لوحده، وطريقة سهلة يديره بيها.",
-      protects: [
-        { title: "الأوردرات بتيجي لوحدها.", body: "العميل بيختار الحجم ويشوف السعر ويطلب، من غير ولا رسالة لصاحب البراند." },
-        { title: "صاحب البراند بيدير كله من مكان واحد.", body: "المنتجات والمخزون والعروض والطلبات والعملاء والتقييمات، في داشبورد واحدة شغالة على الموبايل." },
-        { title: "البراند شكله فخم.", body: "متجر أسود ودهبي ومعاه وضع ليلي، معمول لبراند عطور مش قالب عادي." },
-      ],
-      sections: [
-        { heading: "صاحب البراند خد إيه", body: "متجر يحط لينكه على إنستجرام وفيسبوك، وحسابات للعملاء عشان يرجعوا تاني، وداشبورد بتوريه كل أوردر وإيه اللي قرّب يخلص." },
-        { heading: "اتعمل إزاي", body: "Next.js مع صفحات بتتجهز على السيرفر، وقاعدة بيانات PostgreSQL عن طريق Prisma، وتسجيل دخول آمن بتأكيد الإيميل، ورفع صور للعطور الجديدة." },
-      ],
-    },
-  },
   {
     slug: "dentnord",
     title: "Dentnord — Dental Lab Website & Portal",
@@ -278,6 +197,87 @@ export const SEED_PROJECTS: Project[] = [
       sections: [
         { heading: "صاحب المعمل خد إيه", body: "موقع احترافي وبوابة للعملاء ولوحة تحكم في سيستم واحد، بلغتين، والبيانات الخاصة متخزنة في أوروبا، ودخول الأدمن بخطوتين." },
         { heading: "اتعمل إزاي", body: "Next.js مع Server Actions، وقاعدة بيانات PostgreSQL على Neon عن طريق Prisma، وCloudflare R2 للملفات. الملفات الكبيرة بتترفع من المتصفح للتخزين على طول، وفيه عارض ثلاثي الأبعاد جوه المتصفح." },
+      ],
+    },
+  },
+  {
+    slug: "rose-misk",
+    title: "Rose Misk — Perfume Store",
+    category: "Perfume Brand · Online Store",
+    role: "Design & development",
+    type: "Online store",
+    tagline:
+      "A full perfume store: customers pick a scent and a bottle size, pay at checkout and follow their order, while the owner runs stock, offers and orders from one dashboard.",
+    gallery: [
+      {
+        src: "/images/rose-home.webp",
+        caption: "The home page leads with new arrivals and best sellers.",
+      },
+      {
+        src: "/images/rose-fragrances.webp",
+        caption: "The whole collection, filtered by men, women, unisex, niche or designer.",
+      },
+      {
+        src: "/images/rose-product.webp",
+        caption: "Each perfume has its own page with sizes, prices and customer reviews.",
+      },
+    ],
+    overview:
+      "Rose Misk sells inspired perfumes across Egypt. The store has a page for every perfume with 30, 50 and 100 ml sizes, customer accounts, a cart and checkout, and an orders page where buyers follow what they bought. Behind it is a dashboard where the owner adds perfumes, changes prices, tracks stock, runs promotions and approves reviews.",
+    businessProblem:
+      "Selling through Instagram posts and DMs meant answering the same price question all day, losing track of orders, and no way to see what sells. The brand needed a real shop that takes orders by itself and a simple way to run it.",
+    protects: [
+      {
+        title: "Orders come in on their own.",
+        body: "Customers choose a size, see the price and check out without a single message to the owner.",
+      },
+      {
+        title: "The owner runs it from one place.",
+        body: "Products, stock, promotions, orders, users and reviews, all in one dashboard that works on a phone.",
+      },
+      {
+        title: "The brand looks premium.",
+        body: "A clean black and gold store with a dark mode, made for a perfume house, not a generic template.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What the owner got",
+        body: "A store to link from Instagram and Facebook, accounts so customers come back, and a dashboard that shows every order and what's running low.",
+      },
+      {
+        heading: "How it's built",
+        body: "Next.js with server-rendered pages, a PostgreSQL database through Prisma, secure sign-in with email verification, and image uploads for new perfumes.",
+      },
+    ],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Better Auth"],
+    liveLink: "https://rose-misk.vercel.app",
+    liveLabel: "rose-misk.vercel.app",
+    codeLink: "",
+    ar: {
+      title: "روز مسك — متجر عطور",
+      category: "براند عطور · متجر أونلاين",
+      role: "تصميم وتنفيذ",
+      type: "متجر أونلاين",
+      tagline:
+        "متجر عطور كامل: العميل بيختار الريحة والحجم ويطلب ويتابع أوردره، وصاحب البراند بيدير المخزون والعروض والطلبات من داشبورد واحدة.",
+      captions: [
+        "الصفحة الرئيسية بتبدأ بالجديد والأكتر مبيعًا.",
+        "كل العطور، مع فلاتر رجالي وحريمي ويونيسكس ونيش وديزاينر.",
+        "كل عطر ليه صفحة فيها الأحجام والأسعار وتقييمات العملاء.",
+      ],
+      overview:
+        "روز مسك براند بيبيع عطور مستوحاة في كل مصر. المتجر فيه صفحة لكل عطر بأحجام 30 و50 و100 مل، وحسابات للعملاء، وسلة ودفع، وصفحة طلبات العميل يتابع منها أوردره. ووراه داشبورد صاحب البراند بيضيف منها العطور ويغيّر الأسعار ويتابع المخزون ويعمل عروض ويوافق على التقييمات.",
+      businessProblem:
+        "البيع من بوستات إنستجرام والرسايل كان معناه إنك ترد على سؤال «بكام؟» طول اليوم، والطلبات بتضيع، ومفيش أي طريقة تعرف إيه اللي بيتباع. البراند كان محتاج متجر حقيقي ياخد الأوردرات لوحده، وطريقة سهلة يديره بيها.",
+      protects: [
+        { title: "الأوردرات بتيجي لوحدها.", body: "العميل بيختار الحجم ويشوف السعر ويطلب، من غير ولا رسالة لصاحب البراند." },
+        { title: "صاحب البراند بيدير كله من مكان واحد.", body: "المنتجات والمخزون والعروض والطلبات والعملاء والتقييمات، في داشبورد واحدة شغالة على الموبايل." },
+        { title: "البراند شكله فخم.", body: "متجر أسود ودهبي ومعاه وضع ليلي، معمول لبراند عطور مش قالب عادي." },
+      ],
+      sections: [
+        { heading: "صاحب البراند خد إيه", body: "متجر يحط لينكه على إنستجرام وفيسبوك، وحسابات للعملاء عشان يرجعوا تاني، وداشبورد بتوريه كل أوردر وإيه اللي قرّب يخلص." },
+        { heading: "اتعمل إزاي", body: "Next.js مع صفحات بتتجهز على السيرفر، وقاعدة بيانات PostgreSQL عن طريق Prisma، وتسجيل دخول آمن بتأكيد الإيميل، ورفع صور للعطور الجديدة." },
       ],
     },
   },

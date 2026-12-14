@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isValidObjectId } from "mongoose";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { getProjectById, type AdminProject } from "@/lib/project-store";
 import { pairsToText } from "@/lib/admin/project-form";
@@ -12,7 +11,6 @@ type Props = { params: Promise<{ id: string }> };
 
 export default async function EditProjectPage({ params }: Props) {
   const { id } = await params;
-  if (!isValidObjectId(id)) notFound();
 
   let project: AdminProject | null;
   try {

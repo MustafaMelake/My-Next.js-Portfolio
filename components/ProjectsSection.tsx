@@ -31,7 +31,7 @@ export default function ProjectsSection({ projects, lang }: { projects: Project[
                   href={`/${lang}/projects/${project.slug}`}
                   className="group block rounded-[2rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
                 >
-                  <div className="rounded-[2rem] p-3 ring-1 ring-slate-200 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-slate-300/50 md:p-4">
+                  <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:shadow-slate-300/50">
                     <ProjectThumbnail
                       src={project.gallery[0]?.src}
                       alt=""
@@ -39,8 +39,8 @@ export default function ProjectsSection({ projects, lang }: { projects: Project[
                       slug={project.slug}
                       priority={index < 2}
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="aspect-[16/10] rounded-[1.4rem]"
-                      imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="aspect-[16/10]"
+                      imgClassName="transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
 

@@ -42,19 +42,18 @@ export function ScreenshotGallery({
 
   return (
     <>
-      <div className={cn("grid gap-4", multi ? "md:grid-cols-3" : "grid-cols-1")}>
+      <div className={cn("grid gap-4", multi ? "gap-6 md:grid-cols-2" : "grid-cols-1")}>
         {screenshots.map((shot, i) => (
           <figure key={shot.src} className="flex flex-col">
             <button
               type="button"
               onClick={() => openAt(i)}
               aria-label={`Expand image ${i + 1} of ${count}: ${shot.caption}`}
-              className="group rounded-[2rem] p-3 ring-1 ring-indigo-100 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-200/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 md:p-4"
+              className="group block overflow-hidden rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-slate-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-[1.4rem] bg-slate-50",
-                  multi ? "aspect-[4/3]" : "aspect-[16/10]"
+                  "relative aspect-[16/10] overflow-hidden bg-slate-50"
                 )}
               >
                 <Image
@@ -63,7 +62,7 @@ export function ScreenshotGallery({
                   alt={shot.caption}
                   fill
                   priority={i === 0}
-                  sizes={multi ? "(max-width: 768px) 100vw, 33vw" : "100vw"}
+                  sizes={multi ? "(max-width: 768px) 100vw, 50vw" : "100vw"}
                   className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
                 <span

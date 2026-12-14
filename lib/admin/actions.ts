@@ -3,11 +3,8 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath, updateTag } from "next/cache";
-import { isValidObjectId } from "mongoose";
-import { connectToDatabase } from "@/lib/mongodb";
-import ProjectModel from "@/lib/models/Project";
-import Message from "@/lib/models/Message";
-import { PROJECTS_TAG } from "@/lib/project-store";
+import { db } from "@/lib/prisma";
+import { PROJECTS_TAG, jsonOrNull, projectData } from "@/lib/project-store";
 import { requireAdmin } from "@/lib/auth/guard";
 import {
   SESSION_COOKIE,
@@ -109,34 +106,20 @@ export async function saveProject(
   if (result.error !== undefined) return { error: result.error, values };
   const project = result.project;
 
-  await connectToDatabase();
-
-  const clash = await ProjectModel.findOne({ slug: project.slug }).select("_id").lean();
-  if (clash && String(clash._id) !== id) {
+  const prisma = db();
+  const clash = await prisma.project.findUnique({ where: { slug: project.slug }, select: { id: true } });
+  if (clash && clash.id !== id) {
     return { fieldErrors: { slug: ["Another project already uses this URL name."] }, values };
   }
 
-  // Store emptied optional text as "", and remove an emptied testimonial.
-  const { testimonial, ...fields } = project;
-  const stored = { ...fields, businessProblem: fields.businessProblem ?? "" };
+  const data = { ...projectData(project), testimonial: jsonOrNull(project.testimonial) };
 
   if (id) {
-    if (!isValidObjectId(id)) return { error: "This project no longer exists." };
-    const updated = await ProjectModel.findByIdAndUpdate(
-      id,
-      testimonial
-        ? { $set: { ...stored, testimonial } }
-        : { $set: stored, $unset: { testimonial: 1 } },
-      { runValidators: true }
-    );
-    if (!updated) return { error: "This project no longer exists.", values };
+    const updated = await prisma.project.updateMany({ where: { id }, data });
+    if (updated.count === 0) return { error: "This project no longer exists.", values };
   } else {
-    const last = await ProjectModel.findOne().sort({ order: -1 }).select("order").lean();
-    await ProjectModel.create({
-      ...stored,
-      ...(testimonial ? { testimonial } : {}),
-      order: (last?.order ?? -1) + 1,
-    });
+    const last = await prisma.project.findFirst({ orderBy: { order: "desc" }, select: { order: true } });
+    await prisma.project.create({ data: { ...data, order: (last?.order ?? -1) + 1 } });
   }
 
   refreshPublicSite();
@@ -145,12 +128,10 @@ export async function saveProject(
 
 export async function toggleProjectVisible(id: string): Promise<void> {
   await requireAdmin();
-  if (!isValidObjectId(id)) return;
-  await connectToDatabase();
-  const doc = await ProjectModel.findById(id).select("visible");
-  if (!doc) return;
-  doc.visible = !doc.visible;
-  await doc.save();
+  const prisma = db();
+  const row = await prisma.project.findUnique({ where: { id }, select: { visible: true } });
+  if (!row) return;
+  await prisma.project.update({ where: { id }, data: { visible: !row.visible } });
   refreshPublicSite();
   revalidatePath("/admin");
 }
@@ -158,30 +139,22 @@ export async function toggleProjectVisible(id: string): Promise<void> {
 /** Swap a project with its neighbour above (-1) or below (+1). */
 export async function moveProject(id: string, direction: -1 | 1): Promise<void> {
   await requireAdmin();
-  if (!isValidObjectId(id)) return;
-  await connectToDatabase();
-
-  const all = await ProjectModel.find().sort({ order: 1, createdAt: 1 }).select("_id").lean();
-  const index = all.findIndex((p) => String(p._id) === id);
+  const prisma = db();
+  const all = await prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "asc" }], select: { id: true } });
+  const index = all.findIndex((p) => p.id === id);
   const target = index + direction;
   if (index === -1 || target < 0 || target >= all.length) return;
 
   // Rewrite positions as 0..n-1 so gaps or duplicate orders never stick around.
   [all[index], all[target]] = [all[target], all[index]];
-  await ProjectModel.bulkWrite(
-    all.map((p, order) => ({
-      updateOne: { filter: { _id: p._id }, update: { $set: { order } } },
-    }))
-  );
+  await prisma.$transaction(all.map((p, order) => prisma.project.update({ where: { id: p.id }, data: { order } })));
   refreshPublicSite();
   revalidatePath("/admin");
 }
 
 export async function deleteProject(id: string): Promise<void> {
   await requireAdmin();
-  if (!isValidObjectId(id)) return;
-  await connectToDatabase();
-  await ProjectModel.findByIdAndDelete(id);
+  await db().project.deleteMany({ where: { id } });
   refreshPublicSite();
   redirect("/admin?deleted=1");
 }
@@ -192,19 +165,15 @@ export async function deleteProject(id: string): Promise<void> {
 
 export async function toggleMessageRead(id: string): Promise<void> {
   await requireAdmin();
-  if (!isValidObjectId(id)) return;
-  await connectToDatabase();
-  const doc = await Message.findById(id).select("read");
-  if (!doc) return;
-  doc.read = !doc.read;
-  await doc.save();
+  const prisma = db();
+  const row = await prisma.message.findUnique({ where: { id }, select: { read: true } });
+  if (!row) return;
+  await prisma.message.update({ where: { id }, data: { read: !row.read } });
   revalidatePath("/admin", "layout");
 }
 
 export async function deleteMessage(id: string): Promise<void> {
   await requireAdmin();
-  if (!isValidObjectId(id)) return;
-  await connectToDatabase();
-  await Message.findByIdAndDelete(id);
+  await db().message.deleteMany({ where: { id } });
   revalidatePath("/admin", "layout");
 }

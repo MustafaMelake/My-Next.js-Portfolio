@@ -1,5 +1,4 @@
-import { connectToDatabase } from "@/lib/mongodb";
-import Message from "@/lib/models/Message";
+import { db } from "@/lib/prisma";
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validation/contact";
@@ -63,10 +62,8 @@ export async function POST(req: Request) {
 
     const { name, email, subject, message } = parsed.data;
 
-    await connectToDatabase();
-
-    // 1. Save to MongoDB (whitelisted fields only — no mass assignment)
-    await Message.create({ name, email, subject, message });
+    // 1. Save to the database (whitelisted fields only — no mass assignment)
+    await db().message.create({ data: { name, email, subject, message } });
 
     // 2. Send to your Gmail (Notification) — all values HTML-escaped
     await resend.emails.send({
