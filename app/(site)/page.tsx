@@ -3,9 +3,10 @@ import AboutSection from "@/components/AboutSection";
 import ContactSection from "@/components/ContactSection";
 import Hero from "@/components/HeroSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import SkillsSection from "@/components/SkillsSection";
+import ServicesSection from "@/components/ServicesSection";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { getPublicProjects } from "@/lib/project-store";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -16,9 +17,9 @@ const personJsonLd = {
   "@type": "Person",
   name: SITE_NAME,
   url: SITE_URL,
-  jobTitle: "Full-Stack Engineer",
+  jobTitle: "Web Developer",
   description:
-    "Full-stack engineer building production e-commerce for MENA and Gulf businesses with Next.js, React, Prisma, and PostgreSQL.",
+    "Web developer building online ordering, online stores and dashboards for restaurants, shops and service businesses, in Arabic and English.",
   image: `${SITE_URL}/images/IMG_0701.jpeg`,
   address: {
     "@type": "PostalAddress",
@@ -41,14 +42,16 @@ const personJsonLd = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getPublicProjects();
+
   return (
     <div>
       <JsonLd data={personJsonLd} />
       <Hero />
+      <ProjectsSection projects={projects} />
+      <ServicesSection liveSlugs={projects.map((p) => p.slug)} />
       <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
       <ContactSection />
     </div>
   );

@@ -32,29 +32,24 @@ type StatItem =
 const STATS: StatItem[] = [
   {
     kind: "count",
-    value: 2,
-    label: "Client platforms shipped",
+    value: 4,
+    label: "Live sites you can try today",
     format: (n) => String(Math.round(n)).padStart(2, "0"),
   },
   {
     kind: "count",
-    value: 100,
-    label: "Server-verified payments",
-    format: (n) => `${Math.round(n)}%`,
+    value: 2,
+    label: "Countries with paying clients",
+    format: (n) => String(Math.round(n)).padStart(2, "0"),
   },
-  { kind: "text", display: "Exact", label: "Revenue tracked to the cent" },
-  {
-    kind: "count",
-    value: 60,
-    label: "Commerce-core tests passing",
-    format: (n) => `${Math.round(n)}/60`,
-  },
+  { kind: "text", display: "AR/EN", label: "Arabic, English, or both" },
+  { kind: "text", display: "Exact", label: "Sales totals that always add up" },
 ];
 
 const CAPABILITIES = [
   {
-    title: "Server-first e-commerce",
-    body: "Storefronts render on the server, and every price, discount, and stock check is resolved there too — so pages load fast and customers are always charged exactly what you set.",
+    title: "Fast sites that take orders",
+    body: "Pages load fast on a normal phone connection, and every price, discount and stock check happens on the server, so customers are always charged exactly what you set.",
     tags: ["Next.js", "React", "Server Actions"],
   },
   {

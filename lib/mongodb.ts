@@ -1,10 +1,5 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable");
-}
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -26,9 +21,19 @@ global.mongooseCache = cached;
 export const connectToDatabase = async () => {
   if (cached.conn) return cached.conn;
 
+  const MONGODB_URI = process.env.MONGODB_URI;
+  if (!MONGODB_URI) {
+    throw new Error("Please define the MONGODB_URI environment variable");
+  }
+
   if (!cached.promise) {
     cached.promise = mongoose
-      .connect(MONGODB_URI, { bufferCommands: false })
+      .connect(MONGODB_URI, {
+        bufferCommands: false,
+        // Fail fast so public pages can fall back to built-in content
+        // instead of hanging when the database is unreachable.
+        serverSelectionTimeoutMS: 5000,
+      })
       .then((m) => {
         console.log("🚀 MongoDB Connected");
         return m;

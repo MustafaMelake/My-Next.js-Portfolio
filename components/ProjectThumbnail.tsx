@@ -97,6 +97,9 @@ export function ProjectThumbnail({
       ) : (
         <Image
           src={src}
+          // Remote images (pasted https links) skip the optimizer, which only
+          // allows this site's own files.
+          unoptimized={!src.startsWith("/")}
           alt={alt}
           fill
           priority={priority}

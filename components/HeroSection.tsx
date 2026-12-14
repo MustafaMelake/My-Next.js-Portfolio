@@ -3,13 +3,15 @@ import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { bookingHref, HAS_BOOKING, GOLD } from "@/lib/site";
+import { primaryContact, GOLD } from "@/lib/site";
+
+const contact = primaryContact();
 
 const PORTRAIT = "/images/IMG_0701.jpeg";
-const PORTRAIT_ALT = "Mustafa Melake, full-stack engineer";
+const PORTRAIT_ALT = "Mustafa Melake, web developer";
 
 /** True only after client hydration (SSR-safe; no setState-in-effect). */
 const subscribeNoop = () => () => {};
@@ -54,8 +56,8 @@ function IntroHeading({
         className
       )}
     >
-      <span className={cn("block whitespace-nowrap", size)}>Full Stack</span>
-      <span className={cn("block whitespace-nowrap", size)}>Engineer</span>
+      <span className={cn("block whitespace-nowrap", size)}>Websites</span>
+      <span className={cn("block whitespace-nowrap", size)}>That Sell</span>
     </h1>
   );
 }
@@ -63,7 +65,7 @@ function IntroHeading({
 function Greeting() {
   return (
     <p className="text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
-      Hey! I&apos;m Mustafa — a builder based in Egypt.
+      Hi, I&apos;m Mustafa. I build websites for businesses.
     </p>
   );
 }
@@ -72,23 +74,23 @@ function Bio() {
   return (
     <div>
       <p className="text-base leading-relaxed text-slate-700 md:text-lg">
-        I build{" "}
+        Online menus, ordering and online stores for{" "}
         <strong className="font-semibold text-slate-900">
-          scalable, correct-to-the-cent e-commerce
-        </strong>{" "}
-        on Next.js — server-rendered storefronts where the money is always
-        right and pages load before your customer can blink.
+          restaurants, shops and service businesses
+        </strong>
+        . Your customers order from their phone, the order reaches the right
+        branch, and you see every sale in your own dashboard.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
         <Button asChild className="gap-2 rounded-full px-6">
           <Link
-            href={bookingHref("#contact")}
-            {...(HAS_BOOKING
+            href={contact.href}
+            {...(contact.external
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
           >
-            <CalendarDays size={16} />
-            Book a call
+            {contact.whatsapp ? <MessageCircle size={16} /> : <CalendarDays size={16} />}
+            {contact.label}
           </Link>
         </Button>
         <Link
@@ -109,7 +111,7 @@ function CornerUtilities() {
         &copy;2026
       </span>
       <span className="absolute bottom-6 right-6 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
-        / Engineering since 2024
+        / Building since 2024
       </span>
     </>
   );
