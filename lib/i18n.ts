@@ -37,7 +37,7 @@ const en = {
     bio: [
       "Online menus, ordering and online stores for ",
       "restaurants, shops and teachers",
-      ". Your customers order from their phone, the order reaches you on WhatsApp, and you change prices and photos yourself.",
+      ", plus custom systems for businesses like clinics and labs. Your customers order from their phone, the order reaches you on WhatsApp, and you change prices and photos yourself.",
     ],
     seeDemos: "Try the demos",
     portraitAlt: "Mustafa Melake, web developer",
@@ -91,7 +91,7 @@ const en = {
       { value: "02", label: "Businesses live with my sites" },
       { value: "03", label: "Ready-made sites you can try" },
       { value: "AR/EN", label: "Arabic, English, or both" },
-      { value: "Fast", label: "Built to load quickly on any phone" },
+      { value: "24h", label: "I reply to every message within a day" },
     ],
     name: "Mustafa Melake",
     role: "Web developer, Cairo",
@@ -147,7 +147,7 @@ const en = {
     error: "The message didn't send. Check your connection and try again, or message me on WhatsApp.",
   },
   footer: {
-    title: ["LET'S ", "BUILD", " SOMETHING."],
+    title: ["LET'S GET YOU ", "ORDERS", "."],
     contact: "Contact me",
     rights: "All rights reserved.",
   },
@@ -204,7 +204,7 @@ const ar: Dict = {
     bio: [
       "منيو أونلاين بالطلب ومتاجر أونلاين لـ",
       "المطاعم والمحلات والمدرسين",
-      ". عميلك يطلب من موبايله، الأوردر يوصلك على واتساب، وإنت تغيّر الأسعار والصور بنفسك.",
+      "، وسيستمات مخصوصة لعيادات ومعامل وغيرها. عميلك يطلب من موبايله، الأوردر يوصلك على واتساب، وإنت تغيّر الأسعار والصور بنفسك.",
     ],
     seeDemos: "جرّب المواقع الجاهزة",
     portraitAlt: "مصطفى مليكة، مطوّر مواقع",
@@ -257,7 +257,7 @@ const ar: Dict = {
       { value: "02", label: "بيزنس شغالين بمواقعي" },
       { value: "03", label: "مواقع جاهزة تقدر تجرّبها" },
       { value: "AR/EN", label: "عربي أو إنجليزي أو الاتنين" },
-      { value: "سريع", label: "بيفتح بسرعة على أي موبايل" },
+      { value: "24 ساعة", label: "برد على أي رسالة في نفس اليوم" },
     ],
     name: "مصطفى مليكة",
     role: "مطوّر مواقع، القاهرة",
@@ -313,7 +313,7 @@ const ar: Dict = {
     error: "الرسالة متبعتتش. اتأكد من النت وجرّب تاني، أو كلّمني على واتساب.",
   },
   footer: {
-    title: ["يلا ", "نبني", " حاجة."],
+    title: ["يلا ", "نجيبلك", " أوردرات."],
     contact: "كلّمني",
     rights: "كل الحقوق محفوظة.",
   },
