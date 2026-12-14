@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * Small, honest "Demo" tag marking concept/demo builds (as opposed to shipped
  * client work). Reuses the existing Badge primitive and design tokens.
  */
-export function DemoBadge({ className }: { className?: string }) {
+export function DemoBadge({ className, label = "Demo" }: { className?: string; label?: string }) {
   return (
     <Badge
       variant="outline"
@@ -14,7 +14,7 @@ export function DemoBadge({ className }: { className?: string }) {
         className
       )}
     >
-      Demo
+      {label}
     </Badge>
   );
 }

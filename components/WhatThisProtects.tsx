@@ -10,21 +10,24 @@ import type { ProtectItem } from "@/lib/projects";
 export function WhatThisProtects({
   items,
   demo = false,
+  eyebrowText,
+  headingText,
 }: {
+  eyebrowText?: string;
+  headingText?: string;
   items?: ProtectItem[];
   /** Demo builds frame these as demonstrated capabilities, not client guarantees. */
   demo?: boolean;
 }) {
   if (!items || items.length === 0) return null;
 
-  const eyebrow = demo ? "Capabilities" : "What this protects";
-  const heading = demo
-    ? "What the architecture demonstrates"
-    : "Business guarantees, in plain terms";
+  const eyebrow = eyebrowText ?? (demo ? "Capabilities" : "What this protects");
+  const heading =
+    headingText ?? (demo ? "What the build demonstrates" : "Business guarantees, in plain terms");
 
   return (
     <section aria-labelledby="protects-heading">
-      <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-primary">
+      <p className="mb-3 text-sm font-semibold text-primary">
         {eyebrow}
       </p>
       <h2

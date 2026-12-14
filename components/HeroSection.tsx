@@ -7,11 +7,11 @@ import { CalendarDays, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { primaryContact, GOLD } from "@/lib/site";
-
-const contact = primaryContact();
+import { getDict, type Lang, type Dict } from "@/lib/i18n";
 
 const PORTRAIT = "/images/IMG_0701.jpeg";
-const PORTRAIT_ALT = "Mustafa Melake, web developer";
+
+type T = { t: Dict; lang: Lang };
 
 /** True only after client hydration (SSR-safe; no setState-in-effect). */
 const subscribeNoop = () => () => {};
@@ -44,42 +44,42 @@ function useIsDesktop() {
 function IntroHeading({
   className,
   compact = false,
+  t,
 }: {
   className?: string;
   compact?: boolean;
+  t: Dict;
 }) {
   const size = compact ? "text-5xl sm:text-6xl" : "text-[15vw] lg:text-[13vw]";
   return (
     <h1
       className={cn(
-        "font-extrabold uppercase leading-[0.82] tracking-tighter text-slate-900",
+        "font-extrabold uppercase leading-[0.82] tracking-tighter text-slate-900 rtl:leading-[1.15]",
         className
       )}
     >
-      <span className={cn("block whitespace-nowrap", size)}>Websites</span>
-      <span className={cn("block whitespace-nowrap", size)}>That Sell</span>
+      <span className={cn("block whitespace-nowrap", size)}>{t.hero.line1}</span>
+      <span className={cn("block whitespace-nowrap", size)}>{t.hero.line2}</span>
     </h1>
   );
 }
 
-function Greeting() {
+function Greeting({ t }: { t: Dict }) {
   return (
     <p className="text-3xl font-bold leading-[1.1] tracking-tight text-slate-900 md:text-4xl lg:text-5xl">
-      Hi, I&apos;m Mustafa. I build websites for businesses.
+      {t.hero.greeting}
     </p>
   );
 }
 
-function Bio() {
+function Bio({ t, lang }: T) {
+  const contact = primaryContact(lang);
   return (
     <div>
       <p className="text-base leading-relaxed text-slate-700 md:text-lg">
-        Online menus, ordering and online stores for{" "}
-        <strong className="font-semibold text-slate-900">
-          restaurants, shops and service businesses
-        </strong>
-        . Your customers order from their phone, the order reaches the right
-        branch, and you see every sale in your own dashboard.
+        {t.hero.bio[0]}
+        <strong className="font-semibold text-slate-900">{t.hero.bio[1]}</strong>
+        {t.hero.bio[2]}
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
         <Button asChild className="gap-2 rounded-full px-6">
@@ -94,24 +94,24 @@ function Bio() {
           </Link>
         </Button>
         <Link
-          href="#projects"
+          href={`/${lang}#demos`}
           className="text-sm font-semibold text-slate-900 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
-          See my work
+          {t.hero.seeDemos}
         </Link>
       </div>
     </div>
   );
 }
 
-function CornerUtilities() {
+function CornerUtilities({ t }: { t: Dict }) {
   return (
     <>
       <span className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
         &copy;2026
       </span>
       <span className="absolute bottom-6 right-6 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
-        / Building since 2024
+        {t.hero.since}
       </span>
     </>
   );
@@ -135,7 +135,7 @@ function FloatingShapes() {
 /* Stacked variant — mobile (<md), reduced-motion, and SSR                    */
 /* -------------------------------------------------------------------------- */
 
-function HeroStacked({ animate }: { animate: boolean }) {
+function HeroStacked({ animate, t, lang }: { animate: boolean } & T) {
   const mount = (i: number) =>
     animate
       ? {
@@ -152,7 +152,7 @@ function HeroStacked({ animate }: { animate: boolean }) {
   return (
     <section className="relative flex min-h-dvh flex-col items-center justify-center gap-8 overflow-hidden bg-slate-50 px-6 pb-20 pt-28 text-center">
       <motion.div {...mount(0)}>
-        <IntroHeading compact className="text-center" />
+        <IntroHeading compact className="text-center" t={t} />
       </motion.div>
 
       <motion.div
@@ -161,7 +161,7 @@ function HeroStacked({ animate }: { animate: boolean }) {
       >
         <Image
           src={PORTRAIT}
-          alt={PORTRAIT_ALT}
+          alt={t.hero.portraitAlt}
           fill
           priority
           sizes="232px"
@@ -170,11 +170,11 @@ function HeroStacked({ animate }: { animate: boolean }) {
       </motion.div>
 
       <motion.div {...mount(2)}>
-        <Greeting />
+        <Greeting t={t} />
       </motion.div>
 
       <motion.div {...mount(3)} className="w-full max-w-md">
-        <Bio />
+        <Bio t={t} lang={lang} />
       </motion.div>
     </section>
   );
@@ -184,7 +184,7 @@ function HeroStacked({ animate }: { animate: boolean }) {
 /* Scroll variant — desktop only (>= md)                                      */
 /* -------------------------------------------------------------------------- */
 
-function HeroScroll() {
+function HeroScroll({ t, lang }: T) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -214,7 +214,7 @@ function HeroScroll() {
           className="pointer-events-none absolute inset-0"
         >
           <FloatingShapes />
-          <CornerUtilities />
+          <CornerUtilities t={t} />
         </motion.div>
 
         {/* Intro type */}
@@ -222,15 +222,15 @@ function HeroScroll() {
           style={{ y: introY, opacity: introOpacity }}
           className="absolute left-0 right-0 top-[12%] px-6"
         >
-          <IntroHeading className="text-center" />
+          <IntroHeading className="text-center" t={t} />
         </motion.div>
 
         {/* Greeting — hugs the left of the portrait */}
         <motion.div
           style={{ opacity: finalOpacity, y: finalY }}
-          className="w-[13rem] shrink-0 text-right lg:w-[16rem]"
+          className="w-[13rem] shrink-0 text-end lg:w-[16rem]"
         >
-          <Greeting />
+          <Greeting t={t} />
         </motion.div>
 
         {/* Portrait — center; motion offsets, scales, and flips it */}
@@ -245,7 +245,7 @@ function HeroScroll() {
           >
             <Image
               src={PORTRAIT}
-              alt={PORTRAIT_ALT}
+              alt={t.hero.portraitAlt}
               fill
               priority
               sizes="(max-width: 1024px) 260px, 330px"
@@ -257,9 +257,9 @@ function HeroScroll() {
         {/* Bio — hugs the right of the portrait */}
         <motion.div
           style={{ opacity: finalOpacity, y: finalY }}
-          className="w-[14rem] shrink-0 text-left lg:w-[17rem]"
+          className="w-[14rem] shrink-0 text-start lg:w-[17rem]"
         >
-          <Bio />
+          <Bio t={t} lang={lang} />
         </motion.div>
       </div>
     </section>
@@ -271,12 +271,13 @@ function HeroScroll() {
 /* desktop => scroll scene. Mobile is fully severed from useScroll.           */
 /* -------------------------------------------------------------------------- */
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const t = getDict(lang);
   const reduce = useReducedMotion();
   const hydrated = useHydrated();
   const isDesktop = useIsDesktop();
 
-  if (!hydrated || reduce) return <HeroStacked animate={false} />;
-  if (!isDesktop) return <HeroStacked animate />;
-  return <HeroScroll />;
+  if (!hydrated || reduce) return <HeroStacked animate={false} t={t} lang={lang} />;
+  if (!isDesktop) return <HeroStacked animate t={t} lang={lang} />;
+  return <HeroScroll t={t} lang={lang} />;
 }

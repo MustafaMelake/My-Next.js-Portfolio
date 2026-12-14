@@ -17,7 +17,11 @@ const gridColsByCount: Record<number, string> = {
 export function MetricsStrip({
   metrics,
   demo = false,
+  eyebrowText,
+  headingText,
 }: {
+  eyebrowText?: string;
+  headingText?: string;
   metrics?: Metric[];
   /** Demo builds use factual, count-based framing rather than client outcomes. */
   demo?: boolean;
@@ -26,12 +30,12 @@ export function MetricsStrip({
   if (filled.length === 0) return null;
 
   const count = Math.min(filled.length, 4);
-  const eyebrow = demo ? "By the numbers" : "Outcomes";
-  const heading = demo ? "What the build includes" : "The results that matter";
+  const eyebrow = eyebrowText ?? (demo ? "By the numbers" : "Outcomes");
+  const heading = headingText ?? (demo ? "What the build includes" : "The results that matter");
 
   return (
     <section aria-labelledby="outcomes-heading" className="mx-auto max-w-4xl">
-      <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-primary">
+      <p className="mb-3 text-sm font-semibold text-primary">
         {eyebrow}
       </p>
       <h2
