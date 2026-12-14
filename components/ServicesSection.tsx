@@ -21,7 +21,7 @@ const SERVICES = [
   {
     title: "One system for all your branches",
     body: "Each branch manager sees only their own orders and numbers. You see everything, with daily sales you can trust.",
-    example: { label: "Multi-branch patisserie", slug: "ali-baba" },
+    example: { label: "Multi-branch patisserie", slug: "patisserie" },
   },
   {
     title: "Portals for your clients",

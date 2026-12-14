@@ -62,3 +62,29 @@ export function ogImageUrl(params: {
   if (params.demo) q.set("demo", "1");
   return `/og?${q.toString()}`;
 }
+
+/**
+ * WhatsApp number for work enquiries, international format without "+".
+ * Override with NEXT_PUBLIC_WHATSAPP_NUMBER; set it to "" to hide the buttons.
+ */
+const WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "201067745012"
+).replace(/\D/g, "");
+
+/** Message pre-filled when a visitor opens the chat (Egyptian Arabic). */
+const WHATSAPP_GREETING = "أهلاً مصطفى، شفت موقعك وعايز أعمل موقع لشغلي.";
+
+/** wa.me link with the greeting, or "" when no number is configured. */
+export const WHATSAPP_URL = WHATSAPP_NUMBER
+  ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING)}`
+  : "";
+
+/**
+ * The main "talk to me" action: WhatsApp when configured (how local business
+ * owners prefer to talk), otherwise the booking link, otherwise #contact.
+ */
+export function primaryContact(): { href: string; label: string; external: boolean; whatsapp: boolean } {
+  if (WHATSAPP_URL) return { href: WHATSAPP_URL, label: "Chat on WhatsApp", external: true, whatsapp: true };
+  if (HAS_BOOKING) return { href: BOOKING_URL, label: "Book a call", external: true, whatsapp: false };
+  return { href: "/#contact", label: "Send me a message", external: false, whatsapp: false };
+}

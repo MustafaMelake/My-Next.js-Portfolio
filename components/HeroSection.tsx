@@ -3,10 +3,12 @@ import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { bookingHref, HAS_BOOKING, GOLD } from "@/lib/site";
+import { primaryContact, GOLD } from "@/lib/site";
+
+const contact = primaryContact();
 
 const PORTRAIT = "/images/IMG_0701.jpeg";
 const PORTRAIT_ALT = "Mustafa Melake, web developer";
@@ -82,13 +84,13 @@ function Bio() {
       <div className="mt-6 flex flex-wrap items-center justify-center gap-4 md:justify-start">
         <Button asChild className="gap-2 rounded-full px-6">
           <Link
-            href={bookingHref("#contact")}
-            {...(HAS_BOOKING
+            href={contact.href}
+            {...(contact.external
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
           >
-            <CalendarDays size={16} />
-            Book a call
+            {contact.whatsapp ? <MessageCircle size={16} /> : <CalendarDays size={16} />}
+            {contact.label}
           </Link>
         </Button>
         <Link

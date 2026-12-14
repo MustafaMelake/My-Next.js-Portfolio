@@ -5,7 +5,9 @@ import { FadeIn } from "./FadeIn";
 import { ProjectThumbnail } from "./ProjectThumbnail";
 import { DemoBadge } from "./DemoBadge";
 import type { Project } from "@/lib/projects";
-import { bookingHref, HAS_BOOKING } from "@/lib/site";
+import { primaryContact } from "@/lib/site";
+
+const contact = primaryContact();
 
 export default function ProjectsSection({ projects }: { projects: Project[] }) {
   return (
@@ -17,8 +19,8 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
               Work you can try right now
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-600">
-              Every project here is live. Open it on your phone, place a test order, and
-              see how it would feel for your customers.
+              Open them on your phone, place a test order, and see how it would feel
+              for your customers.
             </p>
           </div>
         </FadeIn>
@@ -94,10 +96,10 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
             </p>
             <Button asChild size="lg" variant="secondary" className="mt-2 rounded-full px-8">
               <Link
-                href={bookingHref("#contact")}
-                {...(HAS_BOOKING ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                href={contact.href}
+                {...(contact.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
-                {HAS_BOOKING ? "Book a call" : "Tell me about your business"}
+                {contact.label}
               </Link>
             </Button>
           </div>

@@ -1,15 +1,14 @@
 import Link from "next/link";
-import { CalendarDays, ArrowRight } from "lucide-react";
+import { CalendarDays, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { bookingHref, HAS_BOOKING } from "@/lib/site";
+import { primaryContact } from "@/lib/site";
 
 /**
- * Mid-page conversion CTA. Points at the configured booking link when one
- * exists (NEXT_PUBLIC_BOOKING_URL), otherwise falls back to the contact section
- * so the button is never a dead end.
+ * Project-page CTA. Uses the site's main contact action (WhatsApp, booking
+ * link, or the contact section), so the button is never a dead end.
  */
 export function BookingCta() {
-  const href = bookingHref("/#contact");
+  const contact = primaryContact();
 
   return (
     <section aria-labelledby="project-cta-heading" className="mx-auto mt-20 max-w-6xl">
@@ -19,11 +18,11 @@ export function BookingCta() {
             id="project-cta-heading"
             className="text-2xl font-bold tracking-tight md:text-3xl"
           >
-            Have a project like this?
+            Want one like this for your business?
           </h2>
           <p className="mt-2 max-w-md text-slate-600">
-            Tell me what you&apos;re building — I&apos;ll show you how I&apos;d
-            make it secure, fast, and correct.
+            Tell me what you sell and how orders reach you today. I&apos;ll reply
+            with what I&apos;d build and what it costs.
           </p>
         </div>
         <Button
@@ -32,14 +31,13 @@ export function BookingCta() {
           className="shrink-0 gap-2 rounded-full px-8 text-base"
         >
           <Link
-            href={href}
-            {...(HAS_BOOKING
+            href={contact.href}
+            {...(contact.external
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
           >
-            <CalendarDays size={18} />
-            {HAS_BOOKING ? "Book a call" : "Start a conversation"}
-            <ArrowRight size={18} />
+            {contact.whatsapp ? <MessageCircle size={18} /> : <CalendarDays size={18} />}
+            {contact.label}
           </Link>
         </Button>
       </div>

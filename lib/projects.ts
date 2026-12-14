@@ -85,8 +85,8 @@ export const FRONTEND_STACK = new Set([
  */
 export const SEED_PROJECTS: Project[] = [
   {
-    slug: "ali-baba",
-    title: "Ali Baba — Multi-Branch E-Commerce Platform",
+    slug: "patisserie",
+    title: "Multi-Branch Patisserie — Online Store",
     category: "Bakery & Café · Multi-Branch",
     role: "Designer & Developer",
     type: "Online store and branch dashboard",
@@ -94,23 +94,23 @@ export const SEED_PROJECTS: Project[] = [
       "One online store for a patisserie with several branches: each branch handles its own orders, and the owner sees every sale in one dashboard.",
     gallery: [
       {
-        src: "/images/ali-baba-web.png",
+        src: "/images/patisserie-home.png",
         caption:
           "The customer storefront — a fast, server-rendered shopfront for the patisserie brand.",
       },
       {
-        src: "/images/ali-baba-web1.png",
+        src: "/images/patisserie-dashboard.png",
         caption:
           "The branch control room — live per-branch sales, peak-hour demand, and best-sellers in one view.",
       },
       {
-        src: "/images/ali-baba-web2.png",
+        src: "/images/patisserie-catalog.png",
         caption:
           "The product catalog — category filtering with live, server-set discount pricing.",
       },
     ],
     overview:
-      "Ali Baba is a production-grade e-commerce platform for a multi-branch patisserie business, pairing a customer storefront with a role-gated admin console. It's built entirely on the Next.js 16 App Router with React Server Components and Server Actions — every page renders fully populated on first load, with no client-side data-fetching layer.",
+      "A production-grade e-commerce platform for an oriental-pastry business with several branches, pairing a customer storefront with a role-gated admin console. It's built entirely on the Next.js 16 App Router with React Server Components and Server Actions — every page renders fully populated on first load, with no client-side data-fetching layer.",
     businessProblem:
       "Running one online store across several physical branches usually means orders land at the wrong kitchen, managers can see each other's numbers, and the day's totals never quite add up — and every one of those is lost money or lost trust. The business needed a single system where each branch runs itself, prices can't be tampered with, and the revenue figures are simply correct.",
     protects: [
@@ -157,9 +157,11 @@ export const SEED_PROJECTS: Project[] = [
       "Zustand",
       "Zod",
     ],
-    liveLink: "https://ali-baba-web-theta.vercel.app",
-    liveLabel: "ali-baba-web-theta.vercel.app",
-    codeLink: "https://github.com/MustafaMelake/ali-baba-web",
+    // Client name kept private until they agree to be featured, so no live
+    // or code link (both show the brand). Add them from /admin later.
+    liveLink: "",
+    liveLabel: "",
+    codeLink: "",
   },
   {
     slug: "rose-misk",

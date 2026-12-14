@@ -13,9 +13,12 @@ import {
   Copy,
   CheckCircle2,
   CalendarDays,
+  MessageCircle,
 } from "lucide-react";
 import { FadeIn } from "./FadeIn";
-import { bookingHref, HAS_BOOKING } from "@/lib/site";
+import { primaryContact } from "@/lib/site";
+
+const contact = primaryContact();
 import type { ContactPayload } from "@/lib/validation/contact";
 
 export default function ContactSection() {
@@ -154,7 +157,7 @@ export default function ContactSection() {
                 </motion.div>
               )}
 
-              {/* Booking-first CTA — the form is the secondary path */}
+              {/* WhatsApp/booking first — the form is the secondary path */}
               <div className="mb-8">
                 <Button
                   asChild
@@ -162,14 +165,14 @@ export default function ContactSection() {
                   className="h-14 w-full gap-2 rounded-xl text-base font-bold shadow-lg"
                 >
                   <Link
-                    href={bookingHref("#contact")}
-                    {...(HAS_BOOKING
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
-                    <CalendarDays size={18} />
-                    Book a call
-                  </Link>
+            href={contact.href}
+            {...(contact.external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            {contact.whatsapp ? <MessageCircle size={18} /> : <CalendarDays size={18} />}
+            {contact.label}
+          </Link>
                 </Button>
                 <div className="mt-6 flex items-center gap-4">
                   <span className="h-px flex-1 bg-slate-200" />
