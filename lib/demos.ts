@@ -119,7 +119,7 @@ export const DEMOS: Demo[] = [
         kind: "Sweet shops, bakeries & stores",
         title: "A full online store with branches",
         pitch:
-          "The biggest one: a complete store with customer accounts, checkout, offers and a dashboard with more than fifteen pages. Every branch has its own stock and its own orders, and you see which branch sells most.",
+          "For a shop with more than one branch: a complete store with customer accounts, checkout, offers and a dashboard with more than fifteen pages. Every branch has its own stock and its own orders, and you see which branch sells most.",
         bullets: [
           "Products with sizes, photos, reviews and wishlist",
           "Customer accounts, checkout and order history",
@@ -132,7 +132,7 @@ export const DEMOS: Demo[] = [
         kind: "محلات حلويات ومخابز ومتاجر",
         title: "متجر أونلاين كامل بفروعه",
         pitch:
-          "أكبر واحد فيهم: متجر كامل بحسابات للعملاء، ودفع، وعروض، ولوحة تحكم فيها أكتر من 15 صفحة. كل فرع ليه مخزونه وأوردراته، وتعرف أنهي فرع بيبيع أكتر.",
+          "لو عندك أكتر من فرع: متجر كامل بحسابات للعملاء، ودفع، وعروض، ولوحة تحكم فيها أكتر من 15 صفحة. كل فرع ليه مخزونه وأوردراته، وتعرف أنهي فرع بيبيع أكتر.",
         bullets: [
           "منتجات بالأحجام والصور والتقييمات والمفضلة",
           "حسابات للعملاء، صفحة دفع، وتاريخ الأوردرات",

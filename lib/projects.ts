@@ -107,7 +107,7 @@ export function localizeProject(p: Project, lang: "en" | "ar"): Project {
  * built-in projects in the database once (matched by slug), keeping each
  * project's visibility, and hides the retired ones below.
  */
-export const SEED_REVISION = 5;
+export const SEED_REVISION = 6;
 
 /** Projects that were on the site before and are now hidden (not deleted). */
 export const RETIRED_SLUGS = ["patisserie", "bistro", "ali-baba"];
@@ -137,8 +137,8 @@ export const SEED_PROJECTS: Project[] = [
         caption: "The lab's dashboard: every case by stage, and what is waiting on the lab, with upcoming surgeries flagged.",
       },
       {
-        src: "/images/dentnord-admin-cases.webp",
-        caption: "All cases in one list: filter by stage or clinic, and see new cases and unread messages at a glance.",
+        src: "/images/dentnord-implant-sites.webp",
+        caption: "Dentists tap the teeth on a chart and pick the implant system and sizes for each one, so the lab gets a complete, clear order every time.",
       },
       {
         src: "/images/dentnord-portal.webp",
@@ -187,7 +187,7 @@ export const SEED_PROJECTS: Project[] = [
       captions: [
         "الصفحة الرئيسية، وفيها خطوة واحدة واضحة: ابعت حالة.",
         "لوحة تحكم المعمل: كل الحالات حسب المرحلة، واللي مستني المعمل، والعمليات القريبة متعلّمة.",
-        "كل الحالات في قايمة واحدة: فلتر بالمرحلة أو العيادة، والحالات الجديدة والرسايل اللي ما اتقرتش باينة على طول.",
+        "الدكتور بيدوس على السنة من الرسمة ويختار نوع الزرعة ومقاساتها، فالمعمل بيستلم طلب كامل وواضح من أول مرة.",
         "شكل بوابة الدكتور: يبعت الحالة، يتابعها، ويشوف التكلفة.",
       ],
       overview:
