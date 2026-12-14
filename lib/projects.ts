@@ -107,7 +107,7 @@ export function localizeProject(p: Project, lang: "en" | "ar"): Project {
  * built-in projects in the database once (matched by slug), keeping each
  * project's visibility, and hides the retired ones below.
  */
-export const SEED_REVISION = 4;
+export const SEED_REVISION = 5;
 
 /** Projects that were on the site before and are now hidden (not deleted). */
 export const RETIRED_SLUGS = ["patisserie", "bistro", "ali-baba"];
@@ -133,12 +133,16 @@ export const SEED_PROJECTS: Project[] = [
         caption: "The home page, with one clear action: send a case.",
       },
       {
-        src: "/images/dentnord-portal.webp",
-        caption: "A preview of the dentist portal: send a case, follow it, see the estimate.",
+        src: "/images/dentnord-admin-dashboard.webp",
+        caption: "The lab's dashboard: every case by stage, and what is waiting on the lab, with upcoming surgeries flagged.",
       },
       {
-        src: "/images/dentnord-cases.webp",
-        caption: "Case studies the lab adds and edits from its own dashboard.",
+        src: "/images/dentnord-admin-cases.webp",
+        caption: "All cases in one list: filter by stage or clinic, and see new cases and unread messages at a glance.",
+      },
+      {
+        src: "/images/dentnord-portal.webp",
+        caption: "A preview of the dentist portal: send a case, follow it, see the estimate.",
       },
     ],
     overview:
@@ -182,8 +186,9 @@ export const SEED_PROJECTS: Project[] = [
         "منصة بلغتين لمعمل أسنان في الدنمارك: موقع بيجيب دكاترة، وبوابة بيبعتوا منها الحالات ويتابعوها، ولوحة تحكم المعمل بيدير منها كل حاجة.",
       captions: [
         "الصفحة الرئيسية، وفيها خطوة واحدة واضحة: ابعت حالة.",
+        "لوحة تحكم المعمل: كل الحالات حسب المرحلة، واللي مستني المعمل، والعمليات القريبة متعلّمة.",
+        "كل الحالات في قايمة واحدة: فلتر بالمرحلة أو العيادة، والحالات الجديدة والرسايل اللي ما اتقرتش باينة على طول.",
         "شكل بوابة الدكتور: يبعت الحالة، يتابعها، ويشوف التكلفة.",
-        "حالات سابقة المعمل بيضيفها ويعدلها من لوحة التحكم.",
       ],
       overview:
         "دنت نورد معمل بيعمل دلائل جراحية لزراعة الأسنان. المنصة فيها 3 أجزاء: موقع بالدنماركي والإنجليزي، وبوابة خاصة الدكتور بيرفع فيها الأشعة ويتابع كل حالة ويوافق على الخطة، ولوحة تحكم المعمل بيحرك منها الحالات ويرد على الدكاترة ويعدل أي كلمة أو صورة في الموقع. النسخة اللي في اللينك شغالة ببيانات تجريبية.",
