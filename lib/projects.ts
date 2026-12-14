@@ -107,7 +107,7 @@ export function localizeProject(p: Project, lang: "en" | "ar"): Project {
  * built-in projects in the database once (matched by slug), keeping each
  * project's visibility, and hides the retired ones below.
  */
-export const SEED_REVISION = 2;
+export const SEED_REVISION = 3;
 
 /** Projects that were on the site before and are now hidden (not deleted). */
 export const RETIRED_SLUGS = ["patisserie", "bistro", "ali-baba"];
@@ -126,52 +126,52 @@ export const SEED_PROJECTS: Project[] = [
     role: "Design & development",
     type: "Online store",
     tagline:
-      "A perfume store with more than 200 fragrances that helps each customer find a scent they'll love, then order it in a few taps.",
+      "A full perfume store: customers pick a scent and a bottle size, pay at checkout and follow their order, while the owner runs stock, offers and orders from one dashboard.",
     gallery: [
       {
         src: "/images/rose-home.webp",
-        caption: "The home page sets the brand's mood from the first second.",
+        caption: "The home page leads with new arrivals and best sellers.",
       },
       {
         src: "/images/rose-fragrances.webp",
-        caption: "The full collection, filtered by who it's for, season, size and scent family.",
+        caption: "The whole collection, filtered by men, women, unisex, niche or designer.",
       },
       {
-        src: "/images/rose-families.webp",
-        caption: "Customers start from the notes they already love.",
+        src: "/images/rose-product.webp",
+        caption: "Each perfume has its own page with sizes, prices and customer reviews.",
       },
     ],
     overview:
-      "Rose Misk sells oil-based and designer-inspired perfumes across Egypt. Customers browse the whole collection, filter it by season, gender and scent family, and use a scent finder that suggests perfumes from the ones they already wear. Orders and questions go straight to the brand on WhatsApp.",
+      "Rose Misk sells inspired perfumes across Egypt. The store has a page for every perfume with 30, 50 and 100 ml sizes, customer accounts, a cart and checkout, and an orders page where buyers follow what they bought. Behind it is a dashboard where the owner adds perfumes, changes prices, tracks stock, runs promotions and approves reviews.",
     businessProblem:
-      "With hundreds of perfumes, customers don't know where to start, and a long list of Instagram posts doesn't help them choose. Every unanswered “what do you recommend?” was a lost sale. The brand needed a store that does the recommending for them.",
+      "Selling through Instagram posts and DMs meant answering the same price question all day, losing track of orders, and no way to see what sells. The brand needed a real shop that takes orders by itself and a simple way to run it.",
     protects: [
       {
-        title: "Customers find a scent faster.",
-        body: "Filters and scent families narrow 200+ perfumes down to a handful in a few taps.",
+        title: "Orders come in on their own.",
+        body: "Customers choose a size, see the price and check out without a single message to the owner.",
+      },
+      {
+        title: "The owner runs it from one place.",
+        body: "Products, stock, promotions, orders, users and reviews, all in one dashboard that works on a phone.",
       },
       {
         title: "The brand looks premium.",
-        body: "Photography, type and motion made for a perfume house, not a generic shop template.",
-      },
-      {
-        title: "Every visit can turn into an order.",
-        body: "A WhatsApp button is always on screen, so a curious visitor becomes a conversation with the brand.",
+        body: "A clean black and gold store with a dark mode, made for a perfume house, not a generic template.",
       },
     ],
     sections: [
       {
         heading: "What the owner got",
-        body: "One link for Instagram and Facebook that shows the whole collection, recommends perfumes on its own, and sends buyers to WhatsApp ready to order.",
+        body: "A store to link from Instagram and Facebook, accounts so customers come back, and a dashboard that shows every order and what's running low.",
       },
       {
         heading: "How it's built",
-        body: "Next.js with server-rendered pages, optimised images for a large catalogue, and filtering on the server so the collection stays fast on a phone.",
+        body: "Next.js with server-rendered pages, a PostgreSQL database through Prisma, secure sign-in with email verification, and image uploads for new perfumes.",
       },
     ],
-    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Framer Motion"],
-    liveLink: "https://rosemisk.store",
-    liveLabel: "rosemisk.store",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Better Auth"],
+    liveLink: "https://rose-misk.vercel.app",
+    liveLabel: "rose-misk.vercel.app",
     codeLink: "",
     ar: {
       title: "روز مسك — متجر عطور",
@@ -179,24 +179,24 @@ export const SEED_PROJECTS: Project[] = [
       role: "تصميم وتنفيذ",
       type: "متجر أونلاين",
       tagline:
-        "متجر لأكتر من 200 عطر، بيساعد كل عميل يلاقي الريحة اللي هتعجبه ويطلبها في كام ضغطة.",
+        "متجر عطور كامل: العميل بيختار الريحة والحجم ويطلب ويتابع أوردره، وصاحب البراند بيدير المخزون والعروض والطلبات من داشبورد واحدة.",
       captions: [
-        "الصفحة الرئيسية بتعرّف العميل بروح البراند من أول ثانية.",
-        "كل العطور، مع فلاتر للنوع والموسم والحجم وعيلة الريحة.",
-        "العميل بيبدأ من الروايح اللي بيحبها أصلًا.",
+        "الصفحة الرئيسية بتبدأ بالجديد والأكتر مبيعًا.",
+        "كل العطور، مع فلاتر رجالي وحريمي ويونيسكس ونيش وديزاينر.",
+        "كل عطر ليه صفحة فيها الأحجام والأسعار وتقييمات العملاء.",
       ],
       overview:
-        "روز مسك براند بيبيع عطور زيتية وعطور مستوحاة من الماركات العالمية في كل مصر. العميل بيتصفح كل العطور، ويفلترها حسب الموسم والنوع وعيلة الريحة، وفيه أداة بتقترح عليه عطور شبه اللي بيستخدمها. الطلبات والأسئلة بتوصل للبراند على واتساب على طول.",
+        "روز مسك براند بيبيع عطور مستوحاة في كل مصر. المتجر فيه صفحة لكل عطر بأحجام 30 و50 و100 مل، وحسابات للعملاء، وسلة ودفع، وصفحة طلبات العميل يتابع منها أوردره. ووراه داشبورد صاحب البراند بيضيف منها العطور ويغيّر الأسعار ويتابع المخزون ويعمل عروض ويوافق على التقييمات.",
       businessProblem:
-        "مع مئات العطور، العميل مش عارف يبدأ منين، وبوستات إنستجرام الكتير مش بتساعده يختار. وكل سؤال «تنصحني بإيه؟» ملوش رد كان بيعة ضايعة. البراند كان محتاج متجر يرشّح للعميل بداله.",
+        "البيع من بوستات إنستجرام والرسايل كان معناه إنك ترد على سؤال «بكام؟» طول اليوم، والطلبات بتضيع، ومفيش أي طريقة تعرف إيه اللي بيتباع. البراند كان محتاج متجر حقيقي ياخد الأوردرات لوحده، وطريقة سهلة يديره بيها.",
       protects: [
-        { title: "العميل بيلاقي ريحته أسرع.", body: "الفلاتر وعيلات الروايح بتقلل الـ200 عطر لكام اختيار في ثواني." },
-        { title: "البراند شكله فخم.", body: "صور وخطوط وحركة معمولة لبراند عطور، مش قالب متجر عادي." },
-        { title: "كل زيارة ممكن تبقى أوردر.", body: "زرار واتساب ظاهر دايمًا، فأي زائر مهتم بيتحول لمحادثة مع البراند." },
+        { title: "الأوردرات بتيجي لوحدها.", body: "العميل بيختار الحجم ويشوف السعر ويطلب، من غير ولا رسالة لصاحب البراند." },
+        { title: "صاحب البراند بيدير كله من مكان واحد.", body: "المنتجات والمخزون والعروض والطلبات والعملاء والتقييمات، في داشبورد واحدة شغالة على الموبايل." },
+        { title: "البراند شكله فخم.", body: "متجر أسود ودهبي ومعاه وضع ليلي، معمول لبراند عطور مش قالب عادي." },
       ],
       sections: [
-        { heading: "صاحب البراند خد إيه", body: "لينك واحد لإنستجرام وفيسبوك بيعرض كل العطور، ويرشّح لوحده، ويبعت المشتري على واتساب جاهز يطلب." },
-        { heading: "اتعمل إزاي", body: "Next.js مع صفحات بتتجهز على السيرفر، وصور متظبطة لكتالوج كبير، وفلترة على السيرفر عشان الموقع يفضل سريع على الموبايل." },
+        { heading: "صاحب البراند خد إيه", body: "متجر يحط لينكه على إنستجرام وفيسبوك، وحسابات للعملاء عشان يرجعوا تاني، وداشبورد بتوريه كل أوردر وإيه اللي قرّب يخلص." },
+        { heading: "اتعمل إزاي", body: "Next.js مع صفحات بتتجهز على السيرفر، وقاعدة بيانات PostgreSQL عن طريق Prisma، وتسجيل دخول آمن بتأكيد الإيميل، ورفع صور للعطور الجديدة." },
       ],
     },
   },
