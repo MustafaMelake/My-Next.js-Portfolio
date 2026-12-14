@@ -1,12 +1,11 @@
 import { Mail, Trash2 } from "lucide-react";
-import { connectToDatabase } from "@/lib/mongodb";
-import Message from "@/lib/models/Message";
+import { db } from "@/lib/prisma";
 import { deleteMessage, toggleMessageRead } from "@/lib/admin/actions";
 import { cn } from "@/lib/utils";
 import { DbError } from "../DbError";
 
 type MessageRow = {
-  _id: unknown;
+  id: string;
   name: string;
   email: string;
   subject: string;
@@ -27,8 +26,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 export default async function MessagesPage() {
   let messages: MessageRow[];
   try {
-    await connectToDatabase();
-    messages = await Message.find().sort({ createdAt: -1 }).limit(200).lean<MessageRow[]>();
+    messages = await db().message.findMany({ orderBy: { createdAt: "desc" }, take: 200 });
   } catch {
     return <DbError />;
   }
@@ -53,7 +51,7 @@ export default async function MessagesPage() {
       ) : (
         <ul className="space-y-3">
           {messages.map((m) => {
-            const id = String(m._id);
+            const id = m.id;
             return (
               <li
                 key={id}

@@ -17,8 +17,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
 });
 
-export const dynamicParams = false;
-
+// Unknown languages reach notFound() in the layout. (dynamicParams = false would
+// make every page 404 after the dashboard revalidates them: Next NoFallbackError.)
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }

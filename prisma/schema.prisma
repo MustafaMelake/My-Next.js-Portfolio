@@ -1,0 +1,61 @@
+// Portfolio data on Neon Postgres. Nested content (gallery, sections...) is
+// stored as JSON: it is always read and written whole, with the project.
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  category        String   @default("")
+  role            String   @default("")
+  type            String   @default("")
+  demo            Boolean  @default(false)
+  tagline         String   @default("")
+  gallery         Json     @default("[]")
+  overview        String   @default("")
+  businessProblem String   @default("")
+  metrics         Json     @default("[]")
+  protects        Json     @default("[]")
+  testimonial     Json?
+  sections        Json     @default("[]")
+  tech            String[] @default([])
+  liveLink        String   @default("")
+  liveLabel       String   @default("")
+  codeLink        String   @default("")
+  /// Arabic copy, same shape as the English fields. Edited in code for now.
+  ar              Json?
+  /// Hidden projects stay in the dashboard but never reach the public site.
+  visible         Boolean  @default(true)
+  /// Ascending sort position on the homepage.
+  order           Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([visible, order])
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  /// Set from the dashboard once the owner has dealt with the message.
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Small key/value store, e.g. which seed revision has been applied.
+model SiteMeta {
+  key   String @id
+  value Int
+}

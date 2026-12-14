@@ -107,18 +107,104 @@ export function localizeProject(p: Project, lang: "en" | "ar"): Project {
  * built-in projects in the database once (matched by slug), keeping each
  * project's visibility, and hides the retired ones below.
  */
-export const SEED_REVISION = 3;
+export const SEED_REVISION = 5;
 
 /** Projects that were on the site before and are now hidden (not deleted). */
 export const RETIRED_SLUGS = ["patisserie", "bistro", "ali-baba"];
 
 /**
  * Starting content: client work only. The ready-made website demos live in
- * lib/demos.ts. The live site reads projects from MongoDB (managed in
+ * lib/demos.ts. The live site reads projects from the database (managed in
  * /admin); this list seeds an empty database and is the fallback whenever the
  * database is unreachable, so the site never renders without work to show.
  */
 export const SEED_PROJECTS: Project[] = [
+  {
+    slug: "dentnord",
+    title: "Dentnord — Dental Lab Website & Portal",
+    category: "Dental Lab · Denmark",
+    role: "Design & development",
+    type: "Website, client portal and admin dashboard",
+    tagline:
+      "A two-language platform for a dental lab in Denmark: a website that brings in dentists, a portal where they send cases and follow them, and a dashboard where the lab runs everything.",
+    gallery: [
+      {
+        src: "/images/dentnord-home.webp",
+        caption: "The home page, with one clear action: send a case.",
+      },
+      {
+        src: "/images/dentnord-admin-dashboard.webp",
+        caption: "The lab's dashboard: every case by stage, and what is waiting on the lab, with upcoming surgeries flagged.",
+      },
+      {
+        src: "/images/dentnord-admin-cases.webp",
+        caption: "All cases in one list: filter by stage or clinic, and see new cases and unread messages at a glance.",
+      },
+      {
+        src: "/images/dentnord-portal.webp",
+        caption: "A preview of the dentist portal: send a case, follow it, see the estimate.",
+      },
+    ],
+    overview:
+      "Dentnord makes surgical guides for dental implants. The platform has three parts: a public website in Danish and English, a private portal where dentists upload scans, follow each case and approve the plan, and an admin dashboard where the lab moves cases forward, replies to dentists and edits every word and photo on the site. The version linked here runs with example content.",
+    businessProblem:
+      "The lab ran on email: large scan files, no clear status and a lot of back-and-forth. Every slow reply was a dentist who might send the next case to another lab.",
+    protects: [
+      {
+        title: "Clients send work without emailing.",
+        body: "Dentists sign up and upload large scan files, and the upload carries on by itself if the connection drops.",
+      },
+      {
+        title: "Everyone knows where each case is.",
+        body: "Each case moves through clear stages, and the dentist approves the 3D plan in the browser before anything is produced.",
+      },
+      {
+        title: "The lab edits the site itself.",
+        body: "Every text, photo, service and price is managed from the dashboard, in both languages.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What the owner got",
+        body: "A professional website, a client portal and an admin dashboard in one system, in two languages, with private data stored in the EU and two-step sign-in for the admin.",
+      },
+      {
+        heading: "How it's built",
+        body: "Next.js with Server Actions, PostgreSQL on Neon through Prisma, and Cloudflare R2 for files. Large files upload straight from the browser to storage, and a 3D viewer shows models in the browser.",
+      },
+    ],
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Better Auth", "Three.js", "Cloudflare R2"],
+    liveLink: "https://dentnord.vercel.app",
+    liveLabel: "dentnord.vercel.app",
+    codeLink: "",
+    ar: {
+      title: "دنت نورد — موقع وبوابة لمعمل أسنان",
+      category: "معمل أسنان · الدنمارك",
+      role: "تصميم وتنفيذ",
+      type: "موقع، بوابة عملاء ولوحة تحكم",
+      tagline:
+        "منصة بلغتين لمعمل أسنان في الدنمارك: موقع بيجيب دكاترة، وبوابة بيبعتوا منها الحالات ويتابعوها، ولوحة تحكم المعمل بيدير منها كل حاجة.",
+      captions: [
+        "الصفحة الرئيسية، وفيها خطوة واحدة واضحة: ابعت حالة.",
+        "لوحة تحكم المعمل: كل الحالات حسب المرحلة، واللي مستني المعمل، والعمليات القريبة متعلّمة.",
+        "كل الحالات في قايمة واحدة: فلتر بالمرحلة أو العيادة، والحالات الجديدة والرسايل اللي ما اتقرتش باينة على طول.",
+        "شكل بوابة الدكتور: يبعت الحالة، يتابعها، ويشوف التكلفة.",
+      ],
+      overview:
+        "دنت نورد معمل بيعمل دلائل جراحية لزراعة الأسنان. المنصة فيها 3 أجزاء: موقع بالدنماركي والإنجليزي، وبوابة خاصة الدكتور بيرفع فيها الأشعة ويتابع كل حالة ويوافق على الخطة، ولوحة تحكم المعمل بيحرك منها الحالات ويرد على الدكاترة ويعدل أي كلمة أو صورة في الموقع. النسخة اللي في اللينك شغالة ببيانات تجريبية.",
+      businessProblem:
+        "المعمل كان شغال بالإيميل: ملفات أشعة تقيلة، ومحدش عارف الحالة وصلت لفين، ورايح جاي كتير. وكل رد متأخر كان ممكن يخلي الدكتور يبعت الحالة الجاية لمعمل تاني.",
+      protects: [
+        { title: "العملاء بيبعتوا الشغل من غير إيميلات.", body: "الدكتور بيسجل ويرفع ملفات الأشعة الكبيرة، والرفع بيكمل لوحده لو النت فصل." },
+        { title: "الكل عارف كل حالة وصلت لفين.", body: "كل حالة ماشية بمراحل واضحة، والدكتور بيوافق على الخطة ثلاثية الأبعاد من المتصفح قبل التنفيذ." },
+        { title: "المعمل بيعدل موقعه بنفسه.", body: "كل نص وصورة وخدمة وسعر بيتعدل من لوحة التحكم، باللغتين." },
+      ],
+      sections: [
+        { heading: "صاحب المعمل خد إيه", body: "موقع احترافي وبوابة للعملاء ولوحة تحكم في سيستم واحد، بلغتين، والبيانات الخاصة متخزنة في أوروبا، ودخول الأدمن بخطوتين." },
+        { heading: "اتعمل إزاي", body: "Next.js مع Server Actions، وقاعدة بيانات PostgreSQL على Neon عن طريق Prisma، وCloudflare R2 للملفات. الملفات الكبيرة بتترفع من المتصفح للتخزين على طول، وفيه عارض ثلاثي الأبعاد جوه المتصفح." },
+      ],
+    },
+  },
   {
     slug: "rose-misk",
     title: "Rose Misk — Perfume Store",
@@ -197,87 +283,6 @@ export const SEED_PROJECTS: Project[] = [
       sections: [
         { heading: "صاحب البراند خد إيه", body: "متجر يحط لينكه على إنستجرام وفيسبوك، وحسابات للعملاء عشان يرجعوا تاني، وداشبورد بتوريه كل أوردر وإيه اللي قرّب يخلص." },
         { heading: "اتعمل إزاي", body: "Next.js مع صفحات بتتجهز على السيرفر، وقاعدة بيانات PostgreSQL عن طريق Prisma، وتسجيل دخول آمن بتأكيد الإيميل، ورفع صور للعطور الجديدة." },
-      ],
-    },
-  },
-  {
-    slug: "dentnord",
-    title: "Dentnord — Dental Lab Website & Portal",
-    category: "Dental Lab · Denmark",
-    role: "Design & development",
-    type: "Website, client portal and admin dashboard",
-    tagline:
-      "A two-language platform for a dental lab in Denmark: a website that brings in dentists, a portal where they send cases and follow them, and a dashboard where the lab runs everything.",
-    gallery: [
-      {
-        src: "/images/dentnord-home.webp",
-        caption: "The home page, with one clear action: send a case.",
-      },
-      {
-        src: "/images/dentnord-portal.webp",
-        caption: "A preview of the dentist portal: send a case, follow it, see the estimate.",
-      },
-      {
-        src: "/images/dentnord-cases.webp",
-        caption: "Case studies the lab adds and edits from its own dashboard.",
-      },
-    ],
-    overview:
-      "Dentnord makes surgical guides for dental implants. The platform has three parts: a public website in Danish and English, a private portal where dentists upload scans, follow each case and approve the plan, and an admin dashboard where the lab moves cases forward, replies to dentists and edits every word and photo on the site. The version linked here runs with example content.",
-    businessProblem:
-      "The lab ran on email: large scan files, no clear status and a lot of back-and-forth. Every slow reply was a dentist who might send the next case to another lab.",
-    protects: [
-      {
-        title: "Clients send work without emailing.",
-        body: "Dentists sign up and upload large scan files, and the upload carries on by itself if the connection drops.",
-      },
-      {
-        title: "Everyone knows where each case is.",
-        body: "Each case moves through clear stages, and the dentist approves the 3D plan in the browser before anything is produced.",
-      },
-      {
-        title: "The lab edits the site itself.",
-        body: "Every text, photo, service and price is managed from the dashboard, in both languages.",
-      },
-    ],
-    sections: [
-      {
-        heading: "What the owner got",
-        body: "A professional website, a client portal and an admin dashboard in one system, in two languages, with private data stored in the EU and two-step sign-in for the admin.",
-      },
-      {
-        heading: "How it's built",
-        body: "Next.js with Server Actions, PostgreSQL on Neon through Prisma, and Cloudflare R2 for files. Large files upload straight from the browser to storage, and a 3D viewer shows models in the browser.",
-      },
-    ],
-    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Better Auth", "Three.js", "Cloudflare R2"],
-    liveLink: "https://dentnord.vercel.app",
-    liveLabel: "dentnord.vercel.app",
-    codeLink: "",
-    ar: {
-      title: "دنت نورد — موقع وبوابة لمعمل أسنان",
-      category: "معمل أسنان · الدنمارك",
-      role: "تصميم وتنفيذ",
-      type: "موقع، بوابة عملاء ولوحة تحكم",
-      tagline:
-        "منصة بلغتين لمعمل أسنان في الدنمارك: موقع بيجيب دكاترة، وبوابة بيبعتوا منها الحالات ويتابعوها، ولوحة تحكم المعمل بيدير منها كل حاجة.",
-      captions: [
-        "الصفحة الرئيسية، وفيها خطوة واحدة واضحة: ابعت حالة.",
-        "شكل بوابة الدكتور: يبعت الحالة، يتابعها، ويشوف التكلفة.",
-        "حالات سابقة المعمل بيضيفها ويعدلها من لوحة التحكم.",
-      ],
-      overview:
-        "دنت نورد معمل بيعمل دلائل جراحية لزراعة الأسنان. المنصة فيها 3 أجزاء: موقع بالدنماركي والإنجليزي، وبوابة خاصة الدكتور بيرفع فيها الأشعة ويتابع كل حالة ويوافق على الخطة، ولوحة تحكم المعمل بيحرك منها الحالات ويرد على الدكاترة ويعدل أي كلمة أو صورة في الموقع. النسخة اللي في اللينك شغالة ببيانات تجريبية.",
-      businessProblem:
-        "المعمل كان شغال بالإيميل: ملفات أشعة تقيلة، ومحدش عارف الحالة وصلت لفين، ورايح جاي كتير. وكل رد متأخر كان ممكن يخلي الدكتور يبعت الحالة الجاية لمعمل تاني.",
-      protects: [
-        { title: "العملاء بيبعتوا الشغل من غير إيميلات.", body: "الدكتور بيسجل ويرفع ملفات الأشعة الكبيرة، والرفع بيكمل لوحده لو النت فصل." },
-        { title: "الكل عارف كل حالة وصلت لفين.", body: "كل حالة ماشية بمراحل واضحة، والدكتور بيوافق على الخطة ثلاثية الأبعاد من المتصفح قبل التنفيذ." },
-        { title: "المعمل بيعدل موقعه بنفسه.", body: "كل نص وصورة وخدمة وسعر بيتعدل من لوحة التحكم، باللغتين." },
-      ],
-      sections: [
-        { heading: "صاحب المعمل خد إيه", body: "موقع احترافي وبوابة للعملاء ولوحة تحكم في سيستم واحد، بلغتين، والبيانات الخاصة متخزنة في أوروبا، ودخول الأدمن بخطوتين." },
-        { heading: "اتعمل إزاي", body: "Next.js مع Server Actions، وقاعدة بيانات PostgreSQL على Neon عن طريق Prisma، وCloudflare R2 للملفات. الملفات الكبيرة بتترفع من المتصفح للتخزين على طول، وفيه عارض ثلاثي الأبعاد جوه المتصفح." },
       ],
     },
   },

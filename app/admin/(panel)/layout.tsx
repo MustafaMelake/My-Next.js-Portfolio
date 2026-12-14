@@ -2,14 +2,12 @@ import Link from "next/link";
 import { ExternalLink, LogOut } from "lucide-react";
 import { requireAdmin } from "@/lib/auth/guard";
 import { logout } from "@/lib/admin/actions";
-import { connectToDatabase } from "@/lib/mongodb";
-import Message from "@/lib/models/Message";
+import { db } from "@/lib/prisma";
 import { AdminNav } from "./AdminNav";
 
 async function unreadCount(): Promise<number | null> {
   try {
-    await connectToDatabase();
-    return await Message.countDocuments({ read: { $ne: true } });
+    return await db().message.count({ where: { read: false } });
   } catch {
     return null;
   }
