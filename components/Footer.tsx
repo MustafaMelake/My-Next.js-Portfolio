@@ -51,9 +51,6 @@ export default function Footer({ lang }: { lang: Lang }) {
               <Link href={`/${lang}#about`} className="transition-colors hover:text-black">
                 {t.nav.about}
               </Link>
-              <a href="/MUSTAFA_MELAKE_CV.pdf" download className="transition-colors hover:text-black">
-                {t.footer.cv}
-              </a>
             </nav>
           </div>
         </div>

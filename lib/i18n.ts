@@ -148,7 +148,6 @@ const en = {
     title: ["LET'S ", "BUILD", " SOMETHING."],
     contact: "Contact me",
     rights: "All rights reserved.",
-    cv: "CV",
   },
   project: {
     back: "Back to the work",
@@ -313,7 +312,6 @@ const ar: Dict = {
     title: ["يلا ", "نبني", " حاجة."],
     contact: "كلّمني",
     rights: "كل الحقوق محفوظة.",
-    cv: "السيرة الذاتية",
   },
   project: {
     back: "ارجع للشغل",
