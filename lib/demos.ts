@@ -16,6 +16,8 @@ export type Demo = {
   href: string;
   /** Deployed on its own domain: opens in a new tab and stays out of the sitemap. */
   external: boolean;
+  /** Where the dashboard's sign-in page is; every demo takes DEMO_LOGIN. */
+  dashboard: string;
   accent: string;
   /** Desktop screenshots, shown as tabs. The first is the cover. */
   shots: Shot[];
@@ -23,12 +25,16 @@ export type Demo = {
   text: Record<Lang, Text>;
 };
 
+/** One login for every demo dashboard, so a prospect needs a single line. */
+export const DEMO_LOGIN = { email: "demo@demo.com", password: "demo1234" } as const;
+
 export const DEMOS: Demo[] = [
   {
     slug: "hen-hearth",
     name: { en: "Hen & Hearth", ar: "Hen & Hearth" },
     href: "https://hen-hearth-web.vercel.app",
     external: true,
+    dashboard: "https://hen-hearth-web.vercel.app/admin/login",
     accent: "#F2B33A",
     shots: [
       {
@@ -86,6 +92,7 @@ export const DEMOS: Demo[] = [
     name: { en: "Saffron & Honey", ar: "Saffron & Honey" },
     href: "https://saffron-honey-web.vercel.app",
     external: true,
+    dashboard: "https://saffron-honey-web.vercel.app/login",
     accent: "#D9962B",
     shots: [
       {
@@ -148,6 +155,7 @@ export const DEMOS: Demo[] = [
     name: { en: "Madar Physics", ar: "مدار للفيزياء" },
     href: "/demos/madar",
     external: false,
+    dashboard: "/demos/madar/dashboard",
     accent: "#2347FF",
     shots: [
       {
@@ -177,6 +185,7 @@ export const DEMOS: Demo[] = [
           "Sign-up that lands on your WhatsApp",
           "Online lessons and weekly exams",
           "Results and a weekly report for parents",
+          "Your dashboard: upload lessons and notes, see students and this month's income",
         ],
       },
       ar: {
@@ -189,6 +198,7 @@ export const DEMOS: Demo[] = [
           "الحجز يوصلك على واتساب",
           "حصص أونلاين وامتحان كل أسبوع",
           "النتايج وتقرير أسبوعي لولي الأمر",
+          "لوحة تحكم: ترفع الحصص والمذكرات وتشوف طلابك ودخل الشهر",
         ],
       },
     },

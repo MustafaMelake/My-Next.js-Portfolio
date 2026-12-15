@@ -11,7 +11,7 @@ export function DemoBar({ name }: { name: string }) {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 text-[13px]">
         <p>
           <span className="me-2 rounded bg-white/15 px-1.5 py-0.5 text-[11px] font-bold">ديمو</span>
-          ده موقع تجريبي باسم وهمي، من تصميم مصطفى مليكة.
+          ده موقع تجريبي باسم وهمي، من تصميم مصطفى مليك.
         </p>
         <div className="flex items-center gap-4">
           <a
