@@ -168,6 +168,11 @@ export const DEMOS: Demo[] = [
         label: { en: "Groups & sign-up", ar: "المجموعات والحجز" },
         alt: { en: "Group timetable with seats left and the sign-up form", ar: "جدول المجموعات بالأماكن الفاضية وفورم الحجز" },
       },
+      {
+        src: "/demos/madar/dashboard.webp",
+        label: { en: "Teacher dashboard", ar: "لوحة المدرس" },
+        alt: { en: "Teacher dashboard with uploaded lessons, files, students and monthly income", ar: "لوحة تحكم المدرس بالفيديوهات والملفات المرفوعة والطلاب ودخل الشهر" },
+      },
     ],
     phone: {
       src: "/demos/madar/phone-home.webp",
