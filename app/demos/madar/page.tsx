@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Alexandria } from "next/font/google";
-import { BellRing, ClipboardCheck, FileText, PlayCircle } from "lucide-react";
+import { BellRing, ClipboardCheck, Download, FileText, PlayCircle } from "lucide-react";
+import Link from "next/link";
 import { DemoBar } from "@/components/demos/DemoBar";
 import { FAQ, PARENTS, RESULTS } from "./data";
+import { DEMO_LOGIN, FILES, KPIS, VIDEOS, egp } from "./dashboard-data";
+import { RevenueBars, VideoThumb } from "./TeacherDashboard";
 import { GroupsAndBooking } from "./GroupsAndBooking";
 import { Orbit } from "./Orbit";
 
@@ -37,6 +40,7 @@ export default function MadarPage() {
           <nav className="hidden gap-8 text-[15px] font-medium text-[#3A3A44] md:flex">
             <a href="#groups" className="hover:text-[var(--accent)]">المواعيد</a>
             <a href="#online" className="hover:text-[var(--accent)]">المنصة</a>
+            <a href="#dashboard" className="hover:text-[var(--accent)]">لوحة التحكم</a>
             <a href="#results" className="hover:text-[var(--accent)]">النتايج</a>
             <a href="#faq" className="hover:text-[var(--accent)]">أسئلة</a>
           </nav>
@@ -150,6 +154,86 @@ export default function MadarPage() {
               </div>
               <figcaption className="mt-4 text-center text-sm text-[#8A8A94]">ده اللي بيوصل لولي الأمر كل أسبوع</figcaption>
             </figure>
+          </div>
+        </section>
+
+        {/* The teacher's side: what the dashboard looks like, with a way in */}
+        <section id="dashboard" className="scroll-mt-20 border-t border-[#EDEDF0] bg-[#F6F7FB]">
+          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="font-semibold text-[var(--accent)]">للمدرس نفسه</p>
+                <h2 className="mt-3 text-5xl font-black leading-[1.2] md:text-6xl">لوحة تحكمك</h2>
+                <p className="mt-4 max-w-xl text-lg text-[#5C5C66]">
+                  ترفع الحصة من موبايلك فتنزل للطلاب في ثواني، وتشوف مين اشترك ومين دفع ودخلك الشهر ده، من غير كشكول ولا حسابات.
+                </p>
+              </div>
+              <Link href="/demos/madar/dashboard" className="rounded-full bg-[var(--accent)] px-7 py-3.5 text-lg font-extrabold text-white hover:brightness-110">
+                جرّب لوحة التحكم
+              </Link>
+            </div>
+
+            {/* A window onto the dashboard, drawn from the same sample data */}
+            <figure className="mt-12 overflow-hidden rounded-[2rem] border border-[#E4E4EA] bg-white shadow-[0_40px_100px_-40px_rgba(35,71,255,0.45)]">
+              <div className="flex items-center gap-2 border-b border-[#EDEDF0] px-5 py-3" dir="ltr" aria-hidden>
+                <span className="size-3 rounded-full bg-[#FF5F57]" />
+                <span className="size-3 rounded-full bg-[#FEBC2E]" />
+                <span className="size-3 rounded-full bg-[#28C840]" />
+                <span className="ms-3 rounded-full bg-[#F4F5FF] px-3 py-1 text-xs text-[#5C5C66]">madar.example/dashboard</span>
+              </div>
+              <div className="grid gap-5 p-5 md:p-7">
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                  {KPIS.map((k, i) => (
+                    <div key={k.label} className={`rounded-2xl p-4 ${i === 0 ? "bg-[var(--accent)] text-white" : "bg-[#F6F7FB]"}`}>
+                      <p className={`text-xs ${i === 0 ? "text-white/80" : "text-[#5C5C66]"}`}>{k.label}</p>
+                      <p className="mt-1 text-2xl font-black md:text-3xl">
+                        <span dir="ltr">{k.value}</span> <span className="text-sm font-bold">{k.unit}</span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+                  <div>
+                    <p className="text-sm font-black">آخر الفيديوهات اللي اترفعت</p>
+                    <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
+                      {VIDEOS.slice(0, 3).map((v, i) => (
+                        <div key={v.id} className={i === 2 ? "hidden md:block" : ""}>
+                          <VideoThumb video={v} index={i} />
+                          <p className="mt-1.5 line-clamp-1 text-xs font-bold">{v.title}</p>
+                          <p className="text-[11px] text-[#8A8A94]">
+                            <span dir="ltr">{egp(v.views)}</span> مشاهدة
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                    <ul className="mt-4 divide-y divide-[#EDEDF0] rounded-2xl border border-[#EDEDF0]">
+                      {FILES.slice(0, 3).map((f) => (
+                        <li key={f.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
+                          <FileText size={18} className="shrink-0 text-[var(--accent)]" aria-hidden />
+                          <span className="min-w-0 flex-1 truncate font-semibold">{f.name}</span>
+                          <span className="flex shrink-0 items-center gap-1 text-xs text-[#5C5C66]">
+                            <Download size={13} aria-hidden /> <span dir="ltr">{egp(f.downloads)}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="rounded-2xl bg-[#F6F7FB] p-5">
+                    <p className="text-sm font-black">الدخل آخر 6 شهور</p>
+                    <div className="mt-5">
+                      <RevenueBars />
+                    </div>
+                    <p className="mt-4 rounded-xl bg-white p-3 text-xs leading-relaxed">
+                      <span className="font-black text-emerald-600">+350 ج.م</span> مريم عادل دفعت اشتراك ديسمبر من 4 دقايق
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <p className="mt-5 text-center text-sm text-[#8A8A94]">
+              ادخل بـ <span dir="ltr" className="font-bold text-[#3A3A44]">{DEMO_LOGIN.email}</span> و{" "}
+              <span dir="ltr" className="font-bold text-[#3A3A44]">{DEMO_LOGIN.password}</span>. الأرقام كلها أمثلة للديمو.
+            </p>
           </div>
         </section>
 

@@ -2,12 +2,17 @@ import Link from "next/link";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { FadeIn } from "./FadeIn";
 import { DemoShowcase } from "./DemoShowcase";
-import { DEMOS, type Demo } from "@/lib/demos";
+import { DEMO_LOGIN, DEMOS, type Demo } from "@/lib/demos";
 import { getDict, type Lang } from "@/lib/i18n";
 import { whatsappWith } from "@/lib/site";
 
 const btn =
   "inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2";
+
+const LOGIN_TEXT: Record<Lang, { open: string; with: string }> = {
+  en: { open: "Open the dashboard", with: "sign in with" },
+  ar: { open: "افتح لوحة التحكم", with: "وادخل بـ" },
+};
 
 function OpenDemo({ demo, label, newTab }: { demo: Demo; label: string; newTab: string }) {
   const inner = (
@@ -88,6 +93,19 @@ export default function DemosSection({ lang }: { lang: Lang }) {
                       {t.ask}
                     </a>
                   </div>
+                  <p className="mt-5 text-sm text-slate-600">
+                    <a
+                      href={demo.dashboard}
+                      {...(demo.external ? { target: "_blank", rel: "noopener" } : {})}
+                      className="font-semibold text-slate-900 underline underline-offset-4 hover:text-primary"
+                    >
+                      {LOGIN_TEXT[lang].open}
+                    </a>{" "}
+                    {LOGIN_TEXT[lang].with}{" "}
+                    <span dir="ltr" className="font-mono text-slate-900">
+                      {DEMO_LOGIN.email} / {DEMO_LOGIN.password}
+                    </span>
+                  </p>
                   <p className="mt-4 text-xs text-slate-400">{t.demoNote}</p>
                 </div>
               </article>
