@@ -21,7 +21,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               {t.footer.title[2]}
             </h2>
             <Link
-              href={WHATSAPP_URL || "mailto:mustafamelake@gmail.com"}
+              href={WHATSAPP_URL || "mailto:mustafa@mustafamelake.com"}
               {...(WHATSAPP_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="group flex items-center gap-2 text-xl font-bold transition-colors hover:text-primary"
             >
@@ -38,7 +38,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               <SocialLink href="https://www.instagram.com/mustafamelake/" label="Instagram" icon={<Instagram />} />
               <SocialLink href="https://www.linkedin.com/in/mustafa-melake-002b37379/" label="LinkedIn" icon={<Linkedin />} />
               <SocialLink href="https://github.com/MustafaMelake" label="GitHub" icon={<Github />} />
-              <SocialLink href="mailto:mustafamelake@gmail.com" label="Email" icon={<Mail />} />
+              <SocialLink href="mailto:mustafa@mustafamelake.com" label="Email" icon={<Mail />} />
             </div>
 
             <nav className="flex flex-wrap gap-6 text-sm font-bold text-slate-500">

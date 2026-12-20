@@ -36,7 +36,7 @@ export default function ContactSection({ lang }: { lang: Lang }) {
   const [submitted, setSubmitted] = useState(false); // New state for success UI
 
   const copyEmail = () => {
-    void navigator.clipboard.writeText("mustafamelake@gmail.com").then(() => {
+    void navigator.clipboard.writeText("mustafa@mustafamelake.com").then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     });
@@ -110,7 +110,7 @@ export default function ContactSection({ lang }: { lang: Lang }) {
                       {copied ? t.copied : t.emailLabel}
                     </p>
                     <p dir="ltr" className="text-xl font-bold flex items-center gap-2 group-hover:text-primary transition-colors">
-                      mustafamelake@gmail.com
+                      mustafa@mustafamelake.com
                       <Copy
                         size={16}
                         className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-500"
