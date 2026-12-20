@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COURSES, GROUPS, TUTOR, type CourseId, type Group } from "./data";
 import s from "./madar.module.css";
 
@@ -20,14 +20,21 @@ function Seats({ g }: { g: Group }) {
 /**
  * The timetable, filtered by course, and the request form it fills in.
  * Nothing is sent anywhere: the demo shows the confirmation a parent would see.
+ * A group is optional, so the form always sends; without one, Clara suggests a group.
  */
 export function Timetable() {
   const [course, setCourse] = useState<CourseId | "all">("all");
   const [picked, setPicked] = useState<Group | null>(null);
   const [form, setForm] = useState({ name: "", email: "", note: "" });
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+
+  // After sending, bring the confirmation into view (on a phone the form can be far down).
+  useEffect(() => {
+    if (sent) formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [sent]);
 
   const groups = GROUPS.filter((g) => course === "all" || g.course === course);
 
@@ -97,7 +104,7 @@ export function Timetable() {
 
       <div ref={formRef} className="lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-sm bg-[#f6efdf] p-6 shadow-[0_24px_50px_-28px_rgba(60,40,20,0.55)] ring-1 ring-[var(--rule)] md:p-8">
-          {sent && picked ? (
+          {sent ? (
             <div role="status">
               <svg viewBox="0 0 64 64" className="size-14" aria-hidden>
                 <circle cx="32" cy="32" r="30" fill="var(--accent)" />
@@ -105,9 +112,11 @@ export function Timetable() {
               </svg>
               <h3 className={`${s.display} mt-5 text-3xl`}>Request sent</h3>
               <p className="mt-2 leading-relaxed text-[var(--muted)]">
-                {picked.seats === 0
-                  ? `You're on the waiting list for ${picked.day}, ${picked.time}. ${TUTOR.short} will email ${form.email} as soon as a seat opens.`
-                  : `${TUTOR.short} will email ${form.email} within a day to confirm ${form.name}'s free first session: ${picked.day}, ${picked.time}, ${picked.place}.`}
+                {!picked
+                  ? `${TUTOR.short} will email ${form.email} within a day to suggest a group and confirm ${form.name}'s free first session.`
+                  : picked.seats === 0
+                    ? `You're on the waiting list for ${picked.day}, ${picked.time}. ${TUTOR.short} will email ${form.email} as soon as a seat opens.`
+                    : `${TUTOR.short} will email ${form.email} within a day to confirm ${form.name}'s free first session: ${picked.day}, ${picked.time}, ${picked.place}.`}
               </p>
               <button type="button" onClick={() => { setSent(false); setPicked(null); setForm({ name: "", email: "", note: "" }); }} className="mt-6 font-bold underline underline-offset-4">
                 Request another group
@@ -117,7 +126,12 @@ export function Timetable() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (picked) setSent(true);
+                if (sending) return;
+                setSending(true);
+                window.setTimeout(() => {
+                  setSending(false);
+                  setSent(true);
+                }, 600);
               }}
               className="grid gap-4"
             >
@@ -128,9 +142,27 @@ export function Timetable() {
                   <br />
                   {picked.day}, {picked.time}, {picked.place}
                   {picked.seats === 0 && <span className="block font-semibold text-[var(--red)]">This group is full, so you&apos;ll go on the waiting list.</span>}
+                  <button type="button" onClick={() => setPicked(null)} className="mt-1 block font-semibold underline underline-offset-4">
+                    Change group
+                  </button>
                 </p>
               ) : (
-                <p className="rounded-xl border-2 border-dashed border-[var(--rule)] px-4 py-3 text-sm text-[var(--muted)]">Choose a group from the timetable first.</p>
+                <label className="text-sm font-semibold">
+                  Group
+                  <select
+                    value=""
+                    onChange={(e) => setPicked(GROUPS.find((g) => g.id === e.target.value) ?? null)}
+                    className={field}
+                  >
+                    <option value="">Not sure yet: Clara will suggest one</option>
+                    {GROUPS.map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {courseName(g.course)}, {g.day} {g.time}
+                        {g.seats === 0 ? " (waiting list)" : ""}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               )}
               <label className="text-sm font-semibold">
                 Student&apos;s name
@@ -146,10 +178,11 @@ export function Timetable() {
               </label>
               <button
                 type="submit"
-                disabled={!picked}
-                className="rounded-sm bg-[var(--accent)] py-3.5 text-lg font-semibold text-[var(--paper)] transition-transform enabled:hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
+                disabled={sending}
+                aria-busy={sending}
+                className="rounded-sm bg-[var(--accent)] py-3.5 text-lg font-semibold text-[var(--paper)] transition-transform enabled:hover:-translate-y-0.5 disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
               >
-                {picked?.seats === 0 ? "Join the waiting list" : "Send request"}
+                {sending ? "Sending…" : picked?.seats === 0 ? "Join the waiting list" : "Send request"}
               </button>
               <p className="text-xs text-[var(--muted)]">The first session is free. You only pay if you stay.</p>
             </form>

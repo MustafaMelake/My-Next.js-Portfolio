@@ -102,7 +102,7 @@ export function Prism({ className }: { className?: string }) {
 /** Course art: a pendulum caught mid-swing, with its earlier positions. */
 export function PendulumArt() {
   return (
-    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 180" width="240" height="180" className="block h-auto w-full" aria-hidden>
       <rect x="90" y="18" width="60" height="4" fill={CREAM} />
       {[-34, -20, -6, 8].map((a, i) => (
         <g key={a} transform={`rotate(${a} 120 22)`} opacity={0.15 + i * 0.12}>
@@ -123,7 +123,7 @@ export function PendulumArt() {
 export function MagnetArt() {
   const loops = [22, 40, 60, 82];
   return (
-    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 180" width="240" height="180" className="block h-auto w-full" aria-hidden>
       {loops.map((r, i) => (
         <g key={r} fill="none" stroke={CREAM} strokeOpacity={0.6 - i * 0.1} strokeWidth="1">
           <path d={`M88 90 C 88 ${90 - r * 1.3}, 152 ${90 - r * 1.3}, 152 90`} />
@@ -144,7 +144,7 @@ export function MagnetArt() {
 export function OrbitArt({ ink = false }: { ink?: boolean }) {
   const line = ink ? INK : CREAM;
   return (
-    <svg viewBox="0 0 240 180" className="h-full w-full" aria-hidden>
+    <svg viewBox="0 0 240 180" width="240" height="180" className="block h-auto w-full" aria-hidden>
       {[0, 60, -60].map((tilt, i) => (
         <g key={tilt} transform={`rotate(${tilt} 120 90)`}>
           <ellipse cx="120" cy="90" rx="92" ry="30" fill="none" stroke={line} strokeOpacity="0.5" />

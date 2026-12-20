@@ -231,9 +231,10 @@ export default function MadarPage() {
                 const Art = ART[c.art];
                 return (
                   <article key={c.id} className="flex flex-col">
-                    <Parallax speed={0.03 + i * 0.04} className="aspect-[4/3] border border-[var(--gold)]/40 p-4">
+                    {/* A plain frame, no parallax: the drawing keeps its own 4:3 shape on every phone. */}
+                    <div className="border border-[var(--gold)]/40 p-4">
                       <Art />
-                    </Parallax>
+                    </div>
                     <h3 className={`${s.display} mt-6 text-3xl`}>{c.name}</h3>
                     <p className={`${s.smallcaps} text-[var(--gold)]`}>{c.who}</p>
                     <p className="mt-3 text-lg leading-relaxed text-[#f1e6cc]/80">{c.body}</p>
