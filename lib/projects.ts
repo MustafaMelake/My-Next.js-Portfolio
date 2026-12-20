@@ -133,6 +133,10 @@ export const SEED_PROJECTS: Project[] = [
         caption: "The home page, with one clear action: send a case.",
       },
       {
+        src: "/images/dentnord-guide.webp",
+        caption: "The home page lets dentists turn the surgical guide in 3D before anything is printed.",
+      },
+      {
         src: "/images/dentnord-admin-dashboard.webp",
         caption: "The lab's dashboard: every case by stage, and what is waiting on the lab, with upcoming surgeries flagged.",
       },
@@ -146,7 +150,7 @@ export const SEED_PROJECTS: Project[] = [
       },
     ],
     overview:
-      "Dentnord makes surgical guides for dental implants. The platform has three parts: a public website in Danish and English, a private portal where dentists upload scans, follow each case and approve the plan, and an admin dashboard where the lab moves cases forward, replies to dentists and edits every word and photo on the site. The version linked here runs with example content.",
+      "Dentnord makes surgical guides for dental implants. The platform has three parts: a public website in Danish and English, a private portal where dentists upload scans, follow each case and approve the plan, and an admin dashboard where the lab moves cases forward, replies to dentists and edits every word and photo on the site. The link opens the lab's own live site.",
     businessProblem:
       "The lab ran on email: large scan files, no clear status and a lot of back-and-forth. Every slow reply was a dentist who might send the next case to another lab.",
     protects: [
@@ -174,8 +178,8 @@ export const SEED_PROJECTS: Project[] = [
       },
     ],
     tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "Prisma 7", "PostgreSQL", "Better Auth", "Three.js", "Cloudflare R2"],
-    liveLink: "https://dentnord.vercel.app",
-    liveLabel: "dentnord.vercel.app",
+    liveLink: "https://www.dentnord.dk",
+    liveLabel: "www.dentnord.dk",
     codeLink: "",
     ar: {
       title: "دنت نورد — موقع وبوابة لمعمل أسنان",
@@ -186,12 +190,13 @@ export const SEED_PROJECTS: Project[] = [
         "منصة بلغتين لمعمل أسنان في الدنمارك: موقع بيجيب دكاترة، وبوابة بيبعتوا منها الحالات ويتابعوها، ولوحة تحكم المعمل بيدير منها كل حاجة.",
       captions: [
         "الصفحة الرئيسية، وفيها خطوة واحدة واضحة: ابعت حالة.",
+        "الصفحة الرئيسية بتخلي الدكتور يلف الدليل الجراحي 3D قبل ما يتطبع.",
         "لوحة تحكم المعمل: كل الحالات حسب المرحلة، واللي مستني المعمل، والعمليات القريبة متعلّمة.",
         "الدكتور بيدوس على السنة من الرسمة ويختار نوع الزرعة ومقاساتها، فالمعمل بيستلم طلب كامل وواضح من أول مرة.",
         "شكل بوابة الدكتور: يبعت الحالة، يتابعها، ويشوف التكلفة.",
       ],
       overview:
-        "دنت نورد معمل بيعمل دلائل جراحية لزراعة الأسنان. المنصة فيها 3 أجزاء: موقع بالدنماركي والإنجليزي، وبوابة خاصة الدكتور بيرفع فيها الأشعة ويتابع كل حالة ويوافق على الخطة، ولوحة تحكم المعمل بيحرك منها الحالات ويرد على الدكاترة ويعدل أي كلمة أو صورة في الموقع. النسخة اللي في اللينك شغالة ببيانات تجريبية.",
+        "دنت نورد معمل بيعمل دلائل جراحية لزراعة الأسنان. المنصة فيها 3 أجزاء: موقع بالدنماركي والإنجليزي، وبوابة خاصة الدكتور بيرفع فيها الأشعة ويتابع كل حالة ويوافق على الخطة، ولوحة تحكم المعمل بيحرك منها الحالات ويرد على الدكاترة ويعدل أي كلمة أو صورة في الموقع. اللينك بيفتح موقع المعمل الحقيقي.",
       businessProblem:
         "المعمل كان شغال بالإيميل: ملفات أشعة تقيلة، ومحدش عارف الحالة وصلت لفين، ورايح جاي كتير. وكل رد متأخر كان ممكن يخلي الدكتور يبعت الحالة الجاية لمعمل تاني.",
       protects: [

@@ -60,7 +60,7 @@ export const DEMOS: Demo[] = [
     },
     text: {
       en: {
-        kind: "Restaurants & cafés · London demo",
+        kind: "Restaurants & cafés · Dublin demo",
         title: "Online ordering with a kitchen screen",
         pitch:
           "A restaurant with three branches. Customers order from their phone, the order pops up on the kitchen screen with a sound, and the customer follows it live: cooking, out for delivery, done.",
@@ -73,7 +73,7 @@ export const DEMOS: Demo[] = [
         ],
       },
       ar: {
-        kind: "مطاعم وكافيهات · ديمو من لندن",
+        kind: "مطاعم وكافيهات · ديمو من دبلن",
         title: "طلب أونلاين وشاشة للمطبخ",
         pitch:
           "مطعم بتلات فروع. العميل يطلب من موبايله، الأوردر يظهر على شاشة المطبخ بصوت تنبيه، والعميل يتابع أوردره لحظة بلحظة: بيتعمل، خرج مع الدليفري، وصل.",
@@ -107,8 +107,8 @@ export const DEMOS: Demo[] = [
       },
       {
         src: "/demos/saffron-honey/analytics.webp",
-        label: { en: "Branches", ar: "الفروع" },
-        alt: { en: "Branch sales comparison and branch of the month", ar: "مقارنة مبيعات الفروع وفرع الشهر" },
+        label: { en: "Best sellers", ar: "الأكتر مبيعًا" },
+        alt: { en: "Best-selling products overall and per branch", ar: "المنتجات الأكتر مبيعًا في كل المحلات وفي كل فرع" },
       },
       {
         src: "/demos/saffron-honey/home.webp",
@@ -156,7 +156,7 @@ export const DEMOS: Demo[] = [
     href: "/demos/madar",
     external: false,
     dashboard: "/demos/madar/dashboard",
-    accent: "#2347FF",
+    accent: "#7A2430",
     shots: [
       {
         src: "/demos/madar/home.webp",
@@ -164,9 +164,14 @@ export const DEMOS: Demo[] = [
         alt: { en: "Madar home page", ar: "الصفحة الرئيسية لمدار" },
       },
       {
+        src: "/demos/madar/lab.webp",
+        label: { en: "Live experiments", ar: "تجارب تفاعلية" },
+        alt: { en: "Pendulum experiment: drag a slider and the equation updates", ar: "تجربة البندول: تحرك السلايدر والمعادلة تتغير معاه" },
+      },
+      {
         src: "/demos/madar/groups.webp",
-        label: { en: "Groups & sign-up", ar: "المجموعات والحجز" },
-        alt: { en: "Group timetable with seats left and the sign-up form", ar: "جدول المجموعات بالأماكن الفاضية وفورم الحجز" },
+        label: { en: "Groups & booking", ar: "المجموعات والحجز" },
+        alt: { en: "Group timetable with seats left and a confirmed booking", ar: "جدول المجموعات بالأماكن الفاضية وحجز اتأكد" },
       },
       {
         src: "/demos/madar/dashboard.webp",
@@ -181,27 +186,27 @@ export const DEMOS: Demo[] = [
     },
     text: {
       en: {
-        kind: "Teachers & learning centres",
-        title: "Teacher's site & sign-up",
+        kind: "Tutors & learning centres · Copenhagen demo",
+        title: "Tutor's site with booking and a dashboard",
         pitch:
-          "A professional page with your name on it: your groups and times, online lessons, students' results, and a sign-up form that fills your groups without a hundred phone calls.",
+          "A site with your name on it that starts teaching before the first lesson: experiments students can play with, your groups with seats left, a booking form, and a private dashboard for lessons, notes, students and income.",
         bullets: [
-          "Groups by grade, centre and time, with seats left",
-          "Sign-up that lands on your WhatsApp",
-          "Online lessons and weekly exams",
+          "Groups by course, place and time, with seats left",
+          "Free first session booking that lands in your inbox",
+          "Interactive experiments with the equation beside them",
           "Results and a weekly report for parents",
           "Your dashboard: upload lessons and notes, see students and this month's income",
         ],
       },
       ar: {
-        kind: "مدرسين وسناتر",
-        title: "موقع مدرّس وحجز مجموعات",
+        kind: "مدرسين وسناتر · ديمو من كوبنهاجن",
+        title: "موقع مدرّس بحجز ولوحة تحكم",
         pitch:
-          "صفحة محترمة باسمك: مجموعاتك ومواعيدها، والحصص الأونلاين، ونتايج طلابك، وفورم حجز بيملا المجموعات من غير مية مكالمة.",
+          "موقع باسمك بيبدأ يشرح قبل أول حصة: تجارب يلعب بيها الطالب، ومجموعاتك بالأماكن الفاضية، وفورم حجز، ولوحة تحكم خاصة بيك للحصص والمذكرات والطلاب والدخل.",
         bullets: [
-          "المجموعات حسب الصف والسنتر والميعاد، والأماكن الفاضية",
-          "الحجز يوصلك على واتساب",
-          "حصص أونلاين وامتحان كل أسبوع",
+          "المجموعات حسب الكورس والمكان والميعاد، والأماكن الفاضية",
+          "حجز أول حصة مجانًا يوصلك على الإيميل",
+          "تجارب تفاعلية والمعادلة جنبها",
           "النتايج وتقرير أسبوعي لولي الأمر",
           "لوحة تحكم: ترفع الحصص والمذكرات وتشوف طلابك ودخل الشهر",
         ],

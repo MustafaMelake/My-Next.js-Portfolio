@@ -1,0 +1,258 @@
+/* Madar demo: a natural philosopher's folio. Aged paper, sepia ink,
+   oxblood and antique gold, with a dark tooled-leather binding. */
+
+.root {
+  --ink: #2b2118;
+  --ink-2: #3d2e22;
+  --accent: #7a2430;
+  --paper: #efe5cf;
+  --vellum: #e6d8b8;
+  --rule: #d6c4a0;
+  --gold: #c9a35e;
+  --gold-deep: #a8834a;
+  --red: #9a2b2b;
+  --muted: #6b5a45;
+  --font-body: inherit;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+/* Paper grain everywhere: a fine noise multiplied over the page colour,
+   plus a few foxing stains, like a page that has been handled for a century. */
+.root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.17 0 0 0 0 0.09 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60rem 40rem at 50% 40%, transparent 55%, rgb(120 84 40 / 0.16) 100%);
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.script {
+  font-family: var(--font-script);
+  letter-spacing: normal;
+}
+.formula {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-feature-settings: "lnum";
+}
+.tight {
+  letter-spacing: -0.01em;
+}
+.tighter {
+  letter-spacing: -0.02em;
+}
+.smallcaps {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+/* A sheet laid on the desk: lighter vellum, stains at the corners. */
+.ledger {
+  background-color: var(--vellum);
+  background-image:
+    radial-gradient(14rem 10rem at 8% 12%, rgb(150 104 48 / 0.14), transparent 70%),
+    radial-gradient(18rem 12rem at 94% 88%, rgb(150 104 48 / 0.16), transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgb(122 36 48 / 0.08) 31px 32px);
+}
+
+/* Graph paper for the laboratory boards. */
+.graph {
+  background-color: #f4ecd9;
+  background-image:
+    linear-gradient(to right, rgb(43 33 24 / 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(43 33 24 / 0.10) 1px, transparent 1px),
+    linear-gradient(to right, rgb(43 33 24 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(43 33 24 / 0.045) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  box-shadow: inset 0 0 60px rgb(120 84 40 / 0.18);
+}
+
+/* The binding: dark leather with a blind-tooled gold border. */
+.leather {
+  background-color: #241912;
+  background-image:
+    radial-gradient(70rem 30rem at 30% 0%, rgb(201 163 94 / 0.10), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.03 0 0 0 0 0.02 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: #f1e6cc;
+}
+.tooled {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(201 163 94 / 0.45);
+  outline: 1px solid rgb(201 163 94 / 0.25);
+  outline-offset: 5px;
+  pointer-events: none;
+}
+
+/* An old photograph tipped into the page: cream border, soft shadow, toned print. */
+.photo {
+  background: #f6efdf;
+  padding: 10px 10px 34px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 18px 30px -12px rgb(60 40 20 / 0.45),
+    0 2px 6px rgb(60 40 20 / 0.25);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: contrast(1.04);
+}
+.tape {
+  position: absolute;
+  width: 84px;
+  height: 26px;
+  background: rgb(232 220 186 / 0.75);
+  box-shadow: 0 1px 2px rgb(60 40 20 / 0.2);
+  backdrop-filter: blur(0.5px);
+}
+
+/* Ornamental rule: a fine line, a diamond, a fine line. */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold-deep);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.spin {
+  animation: spin 24s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.spinSlow {
+  animation: spin 90s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.spinReverse {
+  animation: spin 14s linear infinite reverse;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Light through a prism: the spectrum fans out once. */
+.beam {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: beam 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s forwards;
+}
+@keyframes beam {
+  to { stroke-dashoffset: 0; }
+}
+
+/* An ink drawing that draws itself in, once. */
+.draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: draw 3.2s ease-out 0.2s forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.float {
+  animation: float 7s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(5px); }
+}
+
+/* The sine wave that runs along section breaks, in the text colour. */
+.waveRule {
+  height: 28px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 14 C 20 -4, 60 -4, 80 14 S 140 32, 160 14' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 0 / 160px 28px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 14 C 20 -4, 60 -4, 80 14 S 140 32, 160 14' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x 0 0 / 160px 28px;
+  animation: wave 5s linear infinite;
+}
+@keyframes wave {
+  to {
+    -webkit-mask-position: -160px 0;
+    mask-position: -160px 0;
+  }
+}
+
+/* Hero: each line is set once, on load. The page's one entrance. */
+.rise {
+  opacity: 0;
+  transform: translateY(0.35em);
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes rise {
+  to { opacity: 1; transform: none; }
+}
+
+.range {
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--rule);
+  accent-color: var(--accent);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  cursor: grab;
+}
+.range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--gold);
+  border: 3px solid var(--ink);
+  cursor: grab;
+}
+.range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .spinSlow,
+  .spinReverse,
+  .float,
+  .waveRule {
+    animation: none;
+  }
+  .beam,
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
