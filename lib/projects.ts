@@ -144,10 +144,6 @@ export const SEED_PROJECTS: Project[] = [
         src: "/images/dentnord-implant-sites.webp",
         caption: "Dentists tap the teeth on a chart and pick the implant system and sizes for each one, so the lab gets a complete, clear order every time.",
       },
-      {
-        src: "/images/dentnord-portal.webp",
-        caption: "A preview of the dentist portal: send a case, follow it, see the estimate.",
-      },
     ],
     overview:
       "Dentnord makes surgical guides for dental implants. The platform has three parts: a public website in Danish and English, a private portal where dentists upload scans, follow each case and approve the plan, and an admin dashboard where the lab moves cases forward, replies to dentists and edits every word and photo on the site. The link opens the lab's own live site.",
@@ -193,7 +189,6 @@ export const SEED_PROJECTS: Project[] = [
         "الصفحة الرئيسية بتخلي الدكتور يلف الدليل الجراحي 3D قبل ما يتطبع.",
         "لوحة تحكم المعمل: كل الحالات حسب المرحلة، واللي مستني المعمل، والعمليات القريبة متعلّمة.",
         "الدكتور بيدوس على السنة من الرسمة ويختار نوع الزرعة ومقاساتها، فالمعمل بيستلم طلب كامل وواضح من أول مرة.",
-        "شكل بوابة الدكتور: يبعت الحالة، يتابعها، ويشوف التكلفة.",
       ],
       overview:
         "دنت نورد معمل بيعمل دلائل جراحية لزراعة الأسنان. المنصة فيها 3 أجزاء: موقع بالدنماركي والإنجليزي، وبوابة خاصة الدكتور بيرفع فيها الأشعة ويتابع كل حالة ويوافق على الخطة، ولوحة تحكم المعمل بيحرك منها الحالات ويرد على الدكاترة ويعدل أي كلمة أو صورة في الموقع. اللينك بيفتح موقع المعمل الحقيقي.",

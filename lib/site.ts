@@ -16,7 +16,7 @@ import { getDict, type Lang } from "@/lib/i18n";
 
 /** Canonical production origin (no trailing slash). */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mustafamelake-portfolio.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mustafamelake.com"
 ).replace(/\/$/, "");
 
 /** Booking link; empty string means "not configured — fall back to contact". */
@@ -73,13 +73,18 @@ const WHATSAPP_NUMBER = (
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "201067745012"
 ).replace(/\D/g, "");
 
-/** Message pre-filled when a visitor opens the chat (Egyptian Arabic). */
-const WHATSAPP_GREETING = "أهلاً مصطفى، شفت موقعك وعايز أعمل موقع لشغلي.";
+/** Message pre-filled when a visitor opens the chat, in the language of the page they were on. */
+const WHATSAPP_GREETING: Record<Lang, string> = {
+  en: "Hi Mustafa, I saw your website and I'd like a website for my business.",
+  ar: "أهلاً مصطفى، شفت موقعك وعايز أعمل موقع لشغلي.",
+};
 
-/** wa.me link with the greeting, or "" when no number is configured. */
-export const WHATSAPP_URL = WHATSAPP_NUMBER
-  ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING)}`
-  : "";
+/** wa.me link with the greeting in the page's language, or "" when no number is configured. */
+export function whatsappUrl(lang: Lang): string {
+  return WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING[lang])}`
+    : "";
+}
 
 /**
  * The main "talk to me" action: WhatsApp when configured (how local business
@@ -92,14 +97,13 @@ export function primaryContact(lang: Lang = "en"): {
   whatsapp: boolean;
 } {
   const t = getDict(lang).contactAction;
-  if (WHATSAPP_URL) return { href: WHATSAPP_URL, label: t.whatsapp, external: true, whatsapp: true };
+  const wa = whatsappUrl(lang);
+  if (wa) return { href: wa, label: t.whatsapp, external: true, whatsapp: true };
   if (HAS_BOOKING) return { href: BOOKING_URL, label: t.booking, external: true, whatsapp: false };
   return { href: `/${lang}#contact`, label: t.message, external: false, whatsapp: false };
 }
 
-/** wa.me link with a custom message, falling back to the general one. */
+/** wa.me link with a custom message, or "" when no number is configured. */
 export function whatsappWith(message: string): string {
-  return WHATSAPP_NUMBER
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
-    : WHATSAPP_URL;
+  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : "";
 }

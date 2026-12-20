@@ -40,9 +40,14 @@ function useStage(draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t:
     let h = 0;
     const start = performance.now();
 
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let dpr = 0;
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
+      // Skip resizes that don't change this box (a phone's address bar), which would blank the canvas.
+      if (Math.round(r.width) === Math.round(w) && Math.round(r.height) === Math.round(h) && nextDpr === dpr) return;
+      dpr = nextDpr;
       w = r.width;
       h = r.height;
       canvas.width = Math.round(w * dpr);
@@ -62,12 +67,13 @@ function useStage(draw: (ctx: CanvasRenderingContext2D, w: number, h: number, t:
 
     resize();
     io.observe(canvas);
-    window.addEventListener("resize", resize);
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
     if (!still) raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      window.removeEventListener("resize", resize);
+      ro.disconnect();
     };
   }, []);
 

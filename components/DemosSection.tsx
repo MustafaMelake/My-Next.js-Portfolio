@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 import { FadeIn } from "./FadeIn";
 import { DemoShowcase } from "./DemoShowcase";
@@ -14,23 +13,14 @@ const LOGIN_TEXT: Record<Lang, { open: string; with: string }> = {
   ar: { open: "افتح لوحة التحكم", with: "وادخل بـ" },
 };
 
+/** Every demo opens in its own tab, so the portfolio stays open behind it. */
 function OpenDemo({ demo, label, newTab }: { demo: Demo; label: string; newTab: string }) {
-  const inner = (
-    <>
+  return (
+    <a href={demo.href} target="_blank" rel="noopener" className={`${btn} bg-slate-900 text-white transition-opacity hover:opacity-90`}>
       {label}
       <ArrowUpRight size={16} aria-hidden className="rtl:-scale-x-100" />
-    </>
-  );
-  const cls = `${btn} bg-slate-900 text-white transition-opacity hover:opacity-90`;
-  return demo.external ? (
-    <a href={demo.href} target="_blank" rel="noopener" className={cls}>
-      {inner}
       <span className="sr-only">{newTab}</span>
     </a>
-  ) : (
-    <Link href={demo.href} className={cls}>
-      {inner}
-    </Link>
   );
 }
 
@@ -96,7 +86,8 @@ export default function DemosSection({ lang }: { lang: Lang }) {
                   <p className="mt-5 text-sm text-slate-600">
                     <a
                       href={demo.dashboard}
-                      {...(demo.external ? { target: "_blank", rel: "noopener" } : {})}
+                      target="_blank"
+                      rel="noopener"
                       className="font-semibold text-slate-900 underline underline-offset-4 hover:text-primary"
                     >
                       {LOGIN_TEXT[lang].open}

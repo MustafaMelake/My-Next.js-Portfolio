@@ -6,6 +6,7 @@ import { MagnetArt, OrbitArt, Orrery, PendulumArt, Photo, Prism, WaveRule, WaxSe
 import { BETWEEN, COURSES, FAQ, REPORT, RESULTS, SCIENTISTS, TUTOR, VOICES, portrait } from "./data";
 import { DEMO_LOGIN, FILES, KPIS, VIDEOS, num } from "./dashboard-data";
 import { Labs } from "./Labs";
+import { MobileNav } from "./MobileNav";
 import { Parallax } from "./Parallax";
 import { SpacetimeGrid } from "./SpacetimeGrid";
 import { RevenueBars, VideoThumb } from "./TeacherDashboard";
@@ -71,7 +72,8 @@ export default function MadarPage() {
     <div lang="en" dir="ltr" className={`${body.className} ${display.variable} ${script.variable} ${math.variable} ${s.root} min-h-dvh`}>
       <DemoBar name="Madar Physics" lang="en" />
 
-      <header className="sticky top-0 z-40 border-b-[3px] border-double border-[var(--gold-deep)]/60 bg-[var(--paper)]/92 backdrop-blur-sm">
+      {/* Solid on phones: a blurred, see-through sticky bar repaints on every scroll frame there. */}
+      <header className="sticky top-0 z-40 border-b-[3px] border-double border-[var(--gold-deep)]/60 bg-[var(--paper)] lg:bg-[var(--paper)]/92 lg:backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <a href="#top" aria-label="Madar Physics, back to top">
             <Logo />
@@ -83,12 +85,16 @@ export default function MadarPage() {
               </a>
             ))}
           </nav>
-          <a
-            href="#timetable"
-            className="rounded-sm bg-[var(--accent)] px-5 py-2.5 font-semibold text-[var(--paper)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)]"
-          >
-            Book a free session
-          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href="#timetable"
+              className="whitespace-nowrap rounded-sm bg-[var(--accent)] px-4 py-2.5 font-semibold text-[var(--paper)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] sm:px-5"
+            >
+              <span className="sm:hidden">Free session</span>
+              <span className="hidden sm:inline">Book a free session</span>
+            </a>
+            <MobileNav links={NAV} />
+          </div>
         </div>
       </header>
 

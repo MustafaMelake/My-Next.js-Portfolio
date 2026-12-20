@@ -26,9 +26,18 @@ export function SpacetimeGrid() {
     let lastPointer = -1e9;
     let t0 = performance.now();
 
+    // Phones get a lighter canvas: fewer pixels and 30 frames a second.
+    const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const frameGap = touch ? 1000 / 30 : 0;
+    let lastFrame = 0;
+
     const resize = () => {
       const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
+      // A phone's address bar showing or hiding fires resize without changing
+      // this box; resetting the canvas then would blank it for a frame.
+      if (Math.round(r.width) === Math.round(w) && Math.round(r.height) === Math.round(h) && nextDpr === dpr) return;
+      dpr = nextDpr;
       w = r.width;
       h = r.height;
       canvas.width = Math.round(w * dpr);
@@ -58,6 +67,11 @@ export function SpacetimeGrid() {
     };
 
     const draw = (now: number) => {
+      if (frameGap && now - lastFrame < frameGap) {
+        if (!still && visible) raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastFrame = now;
       const t = (now - t0) / 1000;
       // With no pointer for a while, the mass drifts on a slow figure eight.
       if (now - lastPointer > 2500) {
@@ -144,7 +158,8 @@ export function SpacetimeGrid() {
 
     resize();
     io.observe(canvas);
-    window.addEventListener("resize", resize);
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
     window.addEventListener("pointermove", onPointer, { passive: true });
     t0 = performance.now();
     raf = requestAnimationFrame(draw);
@@ -152,7 +167,7 @@ export function SpacetimeGrid() {
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      window.removeEventListener("resize", resize);
+      ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
     };
   }, []);

@@ -37,7 +37,7 @@ const en = {
     bio: [
       "Online menus, ordering and online stores for ",
       "restaurants, shops and teachers",
-      ", plus custom systems for businesses like clinics and labs. Your customers order from their phone, the order reaches you on WhatsApp, and you change prices and photos yourself.",
+      ", plus custom systems for businesses like clinics and labs. Your customers order from their phone, the order reaches you the second it's placed, and you change prices and photos yourself.",
     ],
     seeDemos: "Try the demos",
     portraitAlt: "Mustafa Melake, web developer",
@@ -107,7 +107,7 @@ const en = {
       },
       {
         title: "Orders straight to you",
-        body: "Orders arrive on WhatsApp, written out with items, quantities and total, at the right branch.",
+        body: "Every order lands on your dashboard or kitchen screen the moment it's placed, with items, quantities and total, at the right branch.",
       },
       {
         title: "You stay in control",
@@ -204,7 +204,7 @@ const ar: Dict = {
     bio: [
       "منيو أونلاين بالطلب ومتاجر أونلاين لـ",
       "المطاعم والمحلات والمدرسين",
-      "، وسيستمات مخصوصة لعيادات ومعامل وغيرها. عميلك يطلب من موبايله، الأوردر يوصلك على واتساب، وإنت تغيّر الأسعار والصور بنفسك.",
+      "، وسيستمات مخصوصة لعيادات ومعامل وغيرها. عميلك يطلب من موبايله، الأوردر يوصلك في نفس اللحظة، وإنت تغيّر الأسعار والصور بنفسك.",
     ],
     seeDemos: "جرّب المواقع الجاهزة",
     portraitAlt: "مصطفى مليك، مطوّر مواقع",
@@ -273,7 +273,7 @@ const ar: Dict = {
       },
       {
         title: "الأوردر يوصلك على طول",
-        body: "الطلب بيوصل على واتساب مكتوب بالأصناف والكميات والإجمالي، وللفرع الصح.",
+        body: "كل أوردر بيظهر على لوحة التحكم أو شاشة المطبخ في نفس اللحظة، بالأصناف والكميات والإجمالي، وللفرع الصح.",
       },
       {
         title: "التحكم في إيدك",

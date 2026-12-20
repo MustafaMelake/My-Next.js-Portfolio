@@ -33,6 +33,7 @@
   mix-blend-mode: multiply;
 }
 
+
 .display {
   font-family: var(--font-display);
   font-weight: 400;
@@ -254,5 +255,22 @@
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* On touch screens a fixed, blended layer over the whole page forces a full
+   repaint on every scroll frame: the page judders and shows blank strips.
+   Phones keep the paper colours without the grain. Same for the looping
+   decorations, which repaint constantly. Kept last so it wins over the base rules above. */
+@media (hover: none), (pointer: coarse) {
+  .root::before {
+    display: none;
+  }
+  .waveRule,
+  .spin,
+  .spinSlow,
+  .spinReverse,
+  .float {
+    animation: none;
   }
 }

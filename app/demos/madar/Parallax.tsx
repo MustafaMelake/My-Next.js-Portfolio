@@ -68,7 +68,7 @@ export function Parallax({
   speed?: number;
   mouse?: number;
   rotate?: number;
-  /** Stay still on phones, where layers moving past each other can cover text. */
+  /** Also stay still on narrow windows, where layers moving past each other can cover text. */
   desktopOnly?: boolean;
   className?: string;
   style?: CSSProperties;
@@ -79,6 +79,10 @@ export function Parallax({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Touch screens scroll on their own thread; moving layers from a scroll
+    // listener there makes the page judder and leaves blank strips, so
+    // parallax only runs with a mouse.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (desktopOnly && !window.matchMedia("(min-width: 768px)").matches) return;
     const layer = { el, speed, mouse, rotate };
     layers.add(layer);

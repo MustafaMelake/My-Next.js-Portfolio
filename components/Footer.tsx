@@ -2,11 +2,12 @@ import React from "react";
 import Link from "next/link";
 import { Github, Linkedin, Mail, ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
 import { getDict, type Lang } from "@/lib/i18n";
-import { WHATSAPP_URL } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const year = new Date().getFullYear();
+  const wa = whatsappUrl(lang);
 
   return (
     <footer className="relative mt-20 w-full overflow-hidden">
@@ -21,8 +22,8 @@ export default function Footer({ lang }: { lang: Lang }) {
               {t.footer.title[2]}
             </h2>
             <Link
-              href={WHATSAPP_URL || "mailto:mustafa@mustafamelake.com"}
-              {...(WHATSAPP_URL ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href={wa || "mailto:mustafa@mustafamelake.com"}
+              {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="group flex items-center gap-2 text-xl font-bold transition-colors hover:text-primary"
             >
               {t.footer.contact}
@@ -32,8 +33,8 @@ export default function Footer({ lang }: { lang: Lang }) {
 
           <div className="flex flex-col gap-8 md:items-end">
             <div className="flex gap-4">
-              {WHATSAPP_URL ? (
-                <SocialLink href={WHATSAPP_URL} label="WhatsApp" icon={<MessageCircle />} />
+              {wa ? (
+                <SocialLink href={wa} label="WhatsApp" icon={<MessageCircle />} />
               ) : null}
               <SocialLink href="https://www.instagram.com/mustafamelake/" label="Instagram" icon={<Instagram />} />
               <SocialLink href="https://www.linkedin.com/in/mustafa-melake-002b37379/" label="LinkedIn" icon={<Linkedin />} />

@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-/** Root layout for the ready-made website demos: Arabic, right to left. */
+/** Root layout for the demos that live on this site (Madar, in English). */
 export default function DemosRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="en" dir="ltr">
       <body className="antialiased">{children}</body>
     </html>
   );

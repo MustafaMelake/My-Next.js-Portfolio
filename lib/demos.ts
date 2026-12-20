@@ -14,7 +14,7 @@ export type Demo = {
   slug: string;
   name: Record<Lang, string>;
   href: string;
-  /** Deployed on its own domain: opens in a new tab and stays out of the sitemap. */
+  /** Deployed on its own domain, so it stays out of this site's sitemap. */
   external: boolean;
   /** Where the dashboard's sign-in page is; every demo takes DEMO_LOGIN. */
   dashboard: string;
@@ -60,28 +60,28 @@ export const DEMOS: Demo[] = [
     },
     text: {
       en: {
-        kind: "Restaurants & cafés · Dublin demo",
-        title: "Online ordering with a kitchen screen",
+        kind: "Restaurants & takeaways · Dublin demo",
+        title: "Orders on your own site, straight to the kitchen",
         pitch:
-          "A restaurant with three branches. Customers order from their phone, the order pops up on the kitchen screen with a sound, and the customer follows it live: cooking, out for delivery, done.",
+          "Customers order from their phone on your website, not through a delivery app. Each order rings on the kitchen screen, the customer follows it live from cooking to delivered, and you see what sells at every branch.",
         bullets: [
-          "Menu with photos, cart, delivery or pickup, branch choice",
-          "Live kitchen screen: new, cooking, out, done",
-          "Tracking page the customer can follow",
-          "Sales by day, by branch, and best-selling dishes",
+          "Menu with photos, cart, delivery or pickup, per branch",
+          "Kitchen screen that rings for every new order",
+          "Live tracking page, so fewer “where's my food?” calls",
+          "Sales by day, by branch and by dish",
           "Mark a dish sold out in one tap",
         ],
       },
       ar: {
-        kind: "مطاعم وكافيهات · ديمو من دبلن",
-        title: "طلب أونلاين وشاشة للمطبخ",
+        kind: "مطاعم وتيك أواي · ديمو من دبلن",
+        title: "الأوردرات من موقعك انت، على المطبخ على طول",
         pitch:
-          "مطعم بتلات فروع. العميل يطلب من موبايله، الأوردر يظهر على شاشة المطبخ بصوت تنبيه، والعميل يتابع أوردره لحظة بلحظة: بيتعمل، خرج مع الدليفري، وصل.",
+          "العميل يطلب من موبايله على موقعك، مش من تطبيق توصيل. كل أوردر يرن على شاشة المطبخ، والعميل يتابعه لايف من التحضير لحد ما يوصله، وانت تشوف إيه اللي بيتباع في كل فرع.",
         bullets: [
-          "منيو بالصور، سلة، ديليفري أو استلام، واختيار الفرع",
-          "شاشة مطبخ لايف: جديد، بيتعمل، خرج، خلص",
-          "صفحة تتبع العميل يتابع منها أوردره",
-          "المبيعات كل يوم وكل فرع، والأصناف الأكتر مبيعًا",
+          "منيو بالصور، سلة، ديليفري أو استلام، لكل فرع",
+          "شاشة مطبخ بترن مع كل أوردر جديد",
+          "صفحة تتبع لايف، فالتليفونات اللي بتسأل \"الأوردر فين؟\" تقل",
+          "المبيعات كل يوم وكل فرع وكل صنف",
           "تقفل صنف خلص بضغطة واحدة",
         ],
       },
@@ -123,29 +123,29 @@ export const DEMOS: Demo[] = [
     },
     text: {
       en: {
-        kind: "Sweet shops, bakeries & stores",
-        title: "A full online store with branches",
+        kind: "Bakeries, sweet shops & multi-branch stores",
+        title: "One online shop for every branch",
         pitch:
-          "For a shop with more than one branch: a complete store with customer accounts, checkout, offers and a dashboard with more than fifteen pages. Every branch has its own stock and its own orders, and you see which branch sells most.",
+          "For shops with more than one branch. Customers buy online with their own account, each order goes to the right branch with that branch's stock, and one dashboard shows you revenue, orders and which branch sells most.",
         bullets: [
-          "Products with sizes, photos, reviews and wishlist",
+          "Products with sizes, photos, reviews and a wishlist",
           "Customer accounts, checkout and order history",
-          "Offers and discount codes, by product, category or season",
+          "Offers and discount codes by product, category or season",
           "Stock per branch, and each branch gets its own orders",
-          "Revenue, orders, customers and a branch-of-the-month",
+          "Revenue, orders, customers and best sellers per branch",
         ],
       },
       ar: {
-        kind: "محلات حلويات ومخابز ومتاجر",
-        title: "متجر أونلاين كامل بفروعه",
+        kind: "مخابز ومحلات حلويات ومتاجر بفروع",
+        title: "متجر أونلاين واحد لكل فروعك",
         pitch:
-          "لو عندك أكتر من فرع: متجر كامل بحسابات للعملاء، ودفع، وعروض، ولوحة تحكم فيها أكتر من 15 صفحة. كل فرع ليه مخزونه وأوردراته، وتعرف أنهي فرع بيبيع أكتر.",
+          "لو عندك أكتر من فرع. العميل يشتري أونلاين من حسابه، وكل أوردر يروح للفرع الصح بمخزون الفرع ده، ولوحة تحكم واحدة تعرفك الإيرادات والأوردرات وأنهي فرع بيبيع أكتر.",
         bullets: [
           "منتجات بالأحجام والصور والتقييمات والمفضلة",
           "حسابات للعملاء، صفحة دفع، وتاريخ الأوردرات",
           "عروض وأكواد خصم على منتج أو قسم أو موسم",
           "مخزون لكل فرع، وكل فرع يستلم أوردراته",
-          "الإيرادات والأوردرات والعملاء، وفرع الشهر",
+          "الإيرادات والأوردرات والعملاء والأكتر مبيعًا في كل فرع",
         ],
       },
     },
@@ -187,9 +187,9 @@ export const DEMOS: Demo[] = [
     text: {
       en: {
         kind: "Tutors & learning centres · Copenhagen demo",
-        title: "Tutor's site with booking and a dashboard",
+        title: "A tutor's site that fills your groups",
         pitch:
-          "A site with your name on it that starts teaching before the first lesson: experiments students can play with, your groups with seats left, a booking form, and a private dashboard for lessons, notes, students and income.",
+          "Students and parents see your groups with the seats left and book a free first session in a minute. Interactive experiments show how you teach before the first lesson, and your private dashboard holds lessons, notes, students and income.",
         bullets: [
           "Groups by course, place and time, with seats left",
           "Free first session booking that lands in your inbox",
@@ -200,9 +200,9 @@ export const DEMOS: Demo[] = [
       },
       ar: {
         kind: "مدرسين وسناتر · ديمو من كوبنهاجن",
-        title: "موقع مدرّس بحجز ولوحة تحكم",
+        title: "موقع مدرّس يملا مجموعاتك",
         pitch:
-          "موقع باسمك بيبدأ يشرح قبل أول حصة: تجارب يلعب بيها الطالب، ومجموعاتك بالأماكن الفاضية، وفورم حجز، ولوحة تحكم خاصة بيك للحصص والمذكرات والطلاب والدخل.",
+          "الطالب وولي الأمر يشوفوا مجموعاتك والأماكن الفاضية ويحجزوا أول حصة مجانًا في دقيقة. التجارب التفاعلية بتوريهم طريقة شرحك قبل أول حصة، ولوحة التحكم الخاصة بيك فيها الحصص والمذكرات والطلاب والدخل.",
         bullets: [
           "المجموعات حسب الكورس والمكان والميعاد، والأماكن الفاضية",
           "حجز أول حصة مجانًا يوصلك على الإيميل",
