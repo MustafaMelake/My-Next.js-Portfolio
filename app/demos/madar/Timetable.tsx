@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { COURSES, GROUPS, TUTOR, type CourseId, type Group } from "./data";
+import { saveRequest } from "./requests";
 import s from "./madar.module.css";
 
 const courseName = (id: CourseId) => COURSES.find((c) => c.id === id)!.name;
@@ -49,7 +50,7 @@ export function Timetable() {
     "mt-1.5 w-full rounded-sm border border-[var(--rule)] bg-[var(--paper)] px-4 py-3 text-[var(--ink)] placeholder:text-[var(--muted)]/60 focus:border-[var(--ink)] focus:outline-none";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
       <div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by course">
           {([["all", "All courses"], ...COURSES.map((c) => [c.id, c.name])] as [CourseId | "all", string][]).map(([id, label]) => (
@@ -128,6 +129,12 @@ export function Timetable() {
                 e.preventDefault();
                 if (sending) return;
                 setSending(true);
+                saveRequest({
+                  name: form.name,
+                  email: form.email,
+                  note: form.note,
+                  group: picked ? `${courseName(picked.course)}, ${picked.day} ${picked.time}${picked.seats === 0 ? " (waiting list)" : ""}` : "No group yet: suggest one",
+                });
                 window.setTimeout(() => {
                   setSending(false);
                   setSent(true);
@@ -185,6 +192,9 @@ export function Timetable() {
                 {sending ? "Sending…" : picked?.seats === 0 ? "Join the waiting list" : "Send request"}
               </button>
               <p className="text-xs text-[var(--muted)]">The first session is free. You only pay if you stay.</p>
+              <p className="text-xs text-[var(--muted)]">
+                Demo: nothing is emailed. Your request shows in the tutor dashboard opened in this same browser.
+              </p>
             </form>
           )}
         </div>

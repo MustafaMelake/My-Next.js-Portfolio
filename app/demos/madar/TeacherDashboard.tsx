@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, CheckCircle2, Download, Eye, FileArchive, FileText, FolderUp, LayoutDashboard, LogOut, PlayCircle, Upload, Users, Wallet } from "lucide-react";
+import { BarChart3, CalendarCheck, CheckCircle2, Download, Eye, FileArchive, FileText, FolderUp, LayoutDashboard, LogOut, PlayCircle, Upload, Users, Wallet } from "lucide-react";
 import { FILES, KPIS, PAYMENTS, REVENUE, TOP_STUDENTS, VIDEOS, eur, num, type DocFile, type Video } from "./dashboard-data";
+import { loadRequests, type BookingRequest } from "./requests";
 import s from "./madar.module.css";
 
 type Tab = "home" | "videos" | "files" | "students";
@@ -73,6 +74,19 @@ export function TeacherDashboard({ onLogout }: { onLogout: () => void }) {
   const [videos, setVideos] = useState<Video[]>(VIDEOS);
   const [files, setFiles] = useState<DocFile[]>(FILES);
   const [toast, setToast] = useState<string | null>(null);
+  const [requests, setRequests] = useState<BookingRequest[]>([]);
+
+  // Requests made on the demo site in this browser (see requests.ts).
+  useEffect(() => {
+    const read = () => setRequests(loadRequests());
+    read();
+    window.addEventListener("storage", read);
+    window.addEventListener("focus", read);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener("focus", read);
+    };
+  }, []);
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
@@ -152,7 +166,7 @@ export function TeacherDashboard({ onLogout }: { onLogout: () => void }) {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 border-b border-[var(--rule)] bg-[var(--paper)]/90 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-[var(--rule)] bg-[var(--paper)] lg:bg-[var(--paper)]/90 lg:backdrop-blur">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 md:px-8">
             <div>
               <p className="text-sm text-[var(--muted)]">God morgen, Clara</p>
@@ -199,9 +213,36 @@ export function TeacherDashboard({ onLogout }: { onLogout: () => void }) {
                 ))}
               </section>
 
+              <section className="rounded-md bg-[#f6efdf] p-6 ring-1 ring-[var(--rule)]">
+                <h2 className="flex items-center gap-2 text-lg font-semibold">
+                  <CalendarCheck size={20} aria-hidden /> Free-session requests
+                  {requests.length > 0 && <span className="rounded-full bg-[var(--accent)] px-2 py-0.5 text-xs text-[var(--paper)]">{requests.length} new</span>}
+                </h2>
+                {requests.length === 0 ? (
+                  <p className="mt-3 text-sm text-[var(--muted)]">
+                    No requests yet. Book a free session on the Madar site in this browser and it appears here. On a real site, requests reach you on every device and by email.
+                  </p>
+                ) : (
+                  <ul className="mt-4 divide-y divide-[var(--rule)]">
+                    {requests.map((r) => (
+                      <li key={r.id} className="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-4">
+                        <div className="min-w-0">
+                          <p className="truncate font-semibold">
+                            {r.name} <span className="font-normal text-[var(--muted)]">· {r.email}</span>
+                          </p>
+                          <p className="truncate text-sm text-[var(--muted)]">{r.group}</p>
+                          {r.note && <p className="mt-0.5 line-clamp-2 text-sm italic">{r.note}</p>}
+                        </div>
+                        <p className="text-xs text-[var(--muted)]">{new Date(r.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+
               <section className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
                 <div className="rounded-md bg-[#f6efdf] p-6 ring-1 ring-[var(--rule)]">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <h2 className="flex items-center gap-2 text-lg font-semibold">
                       <BarChart3 size={20} aria-hidden /> Income, last six months
                     </h2>

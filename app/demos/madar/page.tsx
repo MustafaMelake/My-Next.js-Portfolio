@@ -74,7 +74,7 @@ export default function MadarPage() {
 
       {/* Solid on phones: a blurred, see-through sticky bar repaints on every scroll frame there. */}
       <header className="sticky top-0 z-40 border-b-[3px] border-double border-[var(--gold-deep)]/60 bg-[var(--paper)] lg:bg-[var(--paper)]/92 lg:backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3 sm:px-8 lg:px-5">
           <a href="#top" aria-label="Madar Physics, back to top">
             <Logo />
           </a>
@@ -106,7 +106,7 @@ export default function MadarPage() {
             <Orrery className="h-auto w-full" />
           </Parallax>
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-16 md:pb-28 md:pt-20 lg:grid-cols-[1.15fr_1fr]">
+          <div className="relative mx-auto grid grid-cols-1 max-w-6xl items-center gap-12 px-6 sm:px-8 lg:px-5 pb-20 pt-16 md:pb-28 md:pt-20 lg:grid-cols-[1.15fr_1fr]">
             <div>
               <h1 className={`${s.display} text-[clamp(3rem,6.2vw,5.6rem)] leading-[1]`}>
                 <span className={`${s.rise} block`} style={{ animationDelay: "0.1s" }}>
@@ -146,8 +146,8 @@ export default function MadarPage() {
 
         {/* The scientists behind each topic. */}
         <section id="minds" className={`${s.ledger} relative scroll-mt-20 border-y border-[var(--rule)]`}>
-          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-            <div className="grid gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
+          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-5 py-20 md:py-28">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr_1fr] md:items-end">
               <SectionTitle>The company you&apos;ll keep.</SectionTitle>
               <p className="text-xl leading-relaxed text-[var(--muted)]">
                 Each course follows the people who got there first. You&apos;ll redo their reasoning, and often their experiments, before you meet their equations.
@@ -172,7 +172,7 @@ export default function MadarPage() {
 
         {/* A letter from the tutor. */}
         <section className="relative overflow-hidden">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1fr_1.4fr] md:items-center md:py-28">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-12 px-6 sm:px-8 lg:px-5 py-20 md:grid-cols-[1fr_1.4fr] md:items-center md:py-28">
             <div className="relative mx-auto w-64 md:w-72">
               <div className={`${s.photo} rotate-[-3deg]`}>
                 <div className={`${s.graph} grid aspect-[4/5] place-items-center p-5`}>
@@ -211,7 +211,7 @@ export default function MadarPage() {
 
         {/* The laboratory. */}
         <section id="labs" className={`${s.ledger} scroll-mt-20 border-y border-[var(--rule)]`}>
-          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-5 py-20 md:py-28">
             <SectionTitle note="The same experiments we run in sessions. Drag a slider and the equation underneath updates with you.">The laboratory.</SectionTitle>
             <div className="mt-10">
               <Labs />
@@ -222,12 +222,12 @@ export default function MadarPage() {
         {/* Courses, bound in leather. */}
         <section id="courses" className={`${s.leather} relative scroll-mt-20 overflow-hidden`}>
           <span className={s.tooled} aria-hidden />
-          <div className="relative mx-auto max-w-6xl px-5 py-20 md:py-28">
+          <div className="relative mx-auto max-w-6xl px-9 py-20 sm:px-10 md:py-28 lg:px-12">
             <SectionTitle light note="Groups of six at most, so nobody hides at the back. Prices include every recording, problem set and formula sheet.">
               Three ways in.
             </SectionTitle>
             <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
-              {COURSES.map((c, i) => {
+              {COURSES.map((c) => {
                 const Art = ART[c.art];
                 return (
                   <article key={c.id} className="flex flex-col">
@@ -251,7 +251,7 @@ export default function MadarPage() {
 
         {/* Timetable and sign-up. */}
         <section id="timetable" className="scroll-mt-20">
-          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-5 py-20 md:py-28">
             <SectionTitle note="Spring term starts 12 January. Pick a group and the first session is on us.">Groups and free seats.</SectionTitle>
             <div className="mt-10">
               <Timetable />
@@ -262,11 +262,13 @@ export default function MadarPage() {
         {/* Between sessions: the online side, with the parents' report as a slip of paper. */}
         <section id="online" className={`${s.leather} relative scroll-mt-20 overflow-hidden`}>
           <span className={s.tooled} aria-hidden />
-          <Parallax speed={0.2} className="pointer-events-none absolute -left-24 top-10 w-[46rem] max-w-none opacity-80">
+          {/* Large screens: the prism sits above the text. Phones get a small one in the flow, so it never crosses the words. */}
+          <Parallax speed={0.2} className="pointer-events-none absolute -left-24 top-10 hidden w-[46rem] max-w-none opacity-80 lg:block">
             <Prism className="h-auto w-full" />
           </Parallax>
-          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:py-28 lg:grid-cols-[1.1fr_1fr]">
+          <div className="relative mx-auto grid grid-cols-1 max-w-6xl items-center gap-14 px-9 py-20 sm:px-10 lg:px-12 md:py-28 lg:grid-cols-[1.1fr_1fr]">
             <div className="lg:pt-48">
+              <Prism className="mb-8 h-auto w-full max-w-xs opacity-90 lg:hidden" />
               <SectionTitle light note="Everything a student needs during the week, on their phone, in one place.">
                 Between sessions.
               </SectionTitle>
@@ -318,7 +320,7 @@ export default function MadarPage() {
 
         {/* The tutor's side: a window onto the dashboard, with a way in. */}
         <section id="dashboard" className="scroll-mt-20 border-b border-[var(--rule)]">
-          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-5 py-20 md:py-28">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <SectionTitle note="Upload a lesson from the phone and students have it in seconds. See who's paid, who's watching, and the month's income without a spreadsheet.">
                 Clara&apos;s side of it.
@@ -335,7 +337,7 @@ export default function MadarPage() {
                 <span className="size-3 rounded-full bg-[#8fa66a]" />
                 <span className="ml-3 rounded-sm bg-[var(--paper)] px-3 py-1 text-xs text-[var(--muted)]">madar.example/dashboard</span>
               </div>
-              <div className="grid gap-5 p-5 md:p-7">
+              <div className="grid grid-cols-1 gap-5 p-5 md:p-7">
                 <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                   {KPIS.map((k, i) => (
                     <div key={k.label} className={`rounded-sm p-4 ${i === 0 ? `${s.leather}` : "bg-[var(--paper)]"}`}>
@@ -344,7 +346,7 @@ export default function MadarPage() {
                     </div>
                   ))}
                 </div>
-                <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
                   <div>
                     <p className="font-semibold">Latest lessons</p>
                     <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -387,7 +389,7 @@ export default function MadarPage() {
 
         {/* Results. */}
         <section id="results" className="scroll-mt-20">
-          <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-5 py-20 md:py-28">
             <SectionTitle note="A few of last summer's results, shared with the students' permission.">Class of 2026.</SectionTitle>
             <WaveRule className="mt-10 text-[var(--gold-deep)]" />
             <ul className="grid grid-cols-2 lg:grid-cols-4">
@@ -413,7 +415,7 @@ export default function MadarPage() {
 
         {/* FAQ. */}
         <section id="faq" className="scroll-mt-20 border-t border-[var(--rule)]">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr]">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-6 sm:px-8 lg:px-5 py-20 md:py-28 lg:grid-cols-[1fr_1.6fr]">
             <SectionTitle>Questions parents ask.</SectionTitle>
             <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
               {FAQ.map((f) => (
@@ -432,7 +434,7 @@ export default function MadarPage() {
         </section>
 
         {/* Closing call, sealed. */}
-        <section className="px-5 pb-20">
+        <section className="px-6 pb-20 sm:px-8 lg:px-5">
           <div className={`${s.leather} relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 overflow-hidden p-10 md:flex-row md:items-center md:p-16`}>
             <span className={s.tooled} aria-hidden />
             <Parallax speed={0.08} mouse={10} className="pointer-events-none absolute -right-16 -top-24 w-72 opacity-20 md:w-96">
@@ -454,7 +456,7 @@ export default function MadarPage() {
       </main>
 
       <footer className="border-t-[3px] border-double border-[var(--gold-deep)]/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-[var(--muted)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-[var(--muted)] sm:px-8 lg:px-5">
           <Logo />
           <p>{TUTOR.email}, Nørrebrogade 52, 2200 København N</p>
           <p className="text-sm">Madar, Dr. Clara Lindqvist, the students and every number here are sample content for a demo.</p>
