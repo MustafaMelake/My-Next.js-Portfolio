@@ -66,6 +66,7 @@ export const DEMOS: Demo[] = [
           "Customers order from their phone on your website, not through a delivery app. Each order rings on the kitchen screen, the customer follows it live from cooking to delivered, and you see what sells at every branch.",
         bullets: [
           "Menu with photos, cart, delivery or pickup, per branch",
+          "Pay by card or on delivery: Stripe checkout is built in, and the demo simulates the payment",
           "Kitchen screen that rings for every new order",
           "Live tracking page, so fewer “where's my food?” calls",
           "Sales by day, by branch and by dish",
@@ -79,6 +80,7 @@ export const DEMOS: Demo[] = [
           "العميل يطلب من موبايله على موقعك، مش من تطبيق توصيل. كل أوردر يرن على شاشة المطبخ، والعميل يتابعه لايف من التحضير لحد ما يوصله، وانت تشوف إيه اللي بيتباع في كل فرع.",
         bullets: [
           "منيو بالصور، سلة، ديليفري أو استلام، لكل فرع",
+          "دفع بالكارت أو عند الاستلام: الربط مع Stripe جاهز، والدفع في الديمو محاكاة",
           "شاشة مطبخ بترن مع كل أوردر جديد",
           "صفحة تتبع لايف، فالتليفونات اللي بتسأل \"الأوردر فين؟\" تقل",
           "المبيعات كل يوم وكل فرع وكل صنف",
