@@ -71,6 +71,7 @@ export const DEMOS: Demo[] = [
           "Live tracking page, so fewer “where's my food?” calls",
           "Sales by day, by branch and by dish",
           "Mark a dish sold out in one tap",
+          "Runs on Supabase: a new order or a status change shows on screen in about a second, no refresh",
         ],
       },
       ar: {
@@ -85,6 +86,7 @@ export const DEMOS: Demo[] = [
           "صفحة تتبع لايف، فالتليفونات اللي بتسأل \"الأوردر فين؟\" تقل",
           "المبيعات كل يوم وكل فرع وكل صنف",
           "تقفل صنف خلص بضغطة واحدة",
+          "شغال على Supabase: الأوردر الجديد وأي تغيير في حالته يظهروا في حوالي ثانية، من غير ما تعمل تحديث للصفحة",
         ],
       },
     },
