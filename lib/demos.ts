@@ -138,6 +138,7 @@ export const DEMOS: Demo[] = [
           "Offers and discount codes by product, category or season",
           "Stock per branch, and each branch gets its own orders",
           "Revenue, orders, customers and best sellers per branch",
+          "AI shopping assistant: customers say what they need, and it suggests real products from the shop at current prices, ready to add to the cart",
         ],
       },
       ar: {
@@ -152,6 +153,7 @@ export const DEMOS: Demo[] = [
           "عروض وأكواد خصم على منتج أو قسم أو موسم",
           "مخزون لكل فرع، وكل فرع يستلم أوردراته",
           "الإيرادات والأوردرات والعملاء والأكتر مبيعًا في كل فرع",
+          "مساعد تسوق بالـ AI: العميل يقول محتاج إيه، ويرشحله منتجات حقيقية من المتجر بأسعارها الحالية، يضيفها للسلة على طول",
         ],
       },
     },
