@@ -132,6 +132,7 @@ export const DEMOS: Demo[] = [
         bullets: [
           "Products with sizes, photos, reviews and a wishlist",
           "Customer accounts, checkout and order history",
+          "Pay by card or on delivery: Stripe checkout is built in, and the demo simulates the payment",
           "Offers and discount codes by product, category or season",
           "Stock per branch, and each branch gets its own orders",
           "Revenue, orders, customers and best sellers per branch",
@@ -145,6 +146,7 @@ export const DEMOS: Demo[] = [
         bullets: [
           "منتجات بالأحجام والصور والتقييمات والمفضلة",
           "حسابات للعملاء، صفحة دفع، وتاريخ الأوردرات",
+          "دفع بالكارت أو عند الاستلام: الربط مع Stripe جاهز، والدفع في الديمو محاكاة",
           "عروض وأكواد خصم على منتج أو قسم أو موسم",
           "مخزون لكل فرع، وكل فرع يستلم أوردراته",
           "الإيرادات والأوردرات والعملاء والأكتر مبيعًا في كل فرع",
