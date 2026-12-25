@@ -23,7 +23,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     description: getDict(lang).meta.description,
     image: `${SITE_URL}/images/IMG_0701.jpeg`,
     address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
-    knowsAbout: ["Websites", "Online ordering", "E-commerce", "Next.js", "Arabic / RTL"],
+    knowsAbout: ["Websites", "Online ordering", "E-commerce", "Next.js", "Supabase", "AI chat assistants", "Arabic / RTL"],
     sameAs: [
       "https://github.com/MustafaMelake",
       "https://www.linkedin.com/in/mustafa-melake-002b37379/",

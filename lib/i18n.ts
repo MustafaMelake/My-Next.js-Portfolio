@@ -99,6 +99,7 @@ const en = {
       "I build websites that do one job: turn visitors into orders. Clear prices, a big order button, and pages that open fast on a normal phone connection.",
     body:
       "I design and build the whole thing myself, from the page your customer sees to the dashboard you use. Arabic and right-to-left layouts are built in from the start, not translated at the end.",
+    builtWith: "What I build with",
     seeWork: "See the demos",
     promises: [
       {
@@ -116,6 +117,14 @@ const en = {
       {
         title: "Found on Google",
         body: "Clean pages, fast loading and proper titles, so people searching for you find you.",
+      },
+      {
+        title: "Screens that update themselves",
+        body: "I can build your site on Supabase: a new order shows on the kitchen screen by itself, the customer watches it move, and the database lets each person see only what is theirs.",
+      },
+      {
+        title: "An AI assistant, if you want one",
+        body: "I can add a chat that answers from your own menu or products, day or night: what has no meat, what fits the budget. It's an optional extra.",
       },
     ],
   },
@@ -265,6 +274,7 @@ const ar: Dict = {
       "بعمل مواقع ليها هدف واحد: الزائر يبقى أوردر. أسعار واضحة، وزرار طلب كبير، وصفحات بتفتح بسرعة على نت الموبايل العادي.",
     body:
       "بصمم وببني كل حاجة بنفسي، من الصفحة اللي عميلك بيشوفها لحد لوحة التحكم اللي إنت بتستخدمها. والعربي واتجاه الكتابة من اليمين معمولين من الأول، مش ترجمة في الآخر.",
+    builtWith: "بشتغل بإيه",
     seeWork: "شوف المواقع الجاهزة",
     promises: [
       {
@@ -282,6 +292,14 @@ const ar: Dict = {
       {
         title: "يظهر على جوجل",
         body: "صفحات نضيفة وسريعة وعناوين مظبوطة، فاللي بيدوّر عليك يلاقيك.",
+      },
+      {
+        title: "شاشات بتتحدّث لوحدها",
+        body: "أقدر أبني موقعك على Supabase: الأوردر الجديد يظهر على شاشة المطبخ لوحده، والعميل يتابعه خطوة بخطوة، وقاعدة البيانات نفسها متخليش حد يشوف غير اللي يخصه.",
+      },
+      {
+        title: "مساعد AI لو تحب",
+        body: "أقدر أضيفلك شات يرد من المنيو أو المنتجات بتاعتك في أي وقت: إيه اللي من غير لحمة، وإيه اللي على قد الميزانية. إضافة اختيارية.",
       },
     ],
   },

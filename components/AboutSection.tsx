@@ -4,6 +4,8 @@ import { FadeIn } from "./FadeIn";
 import { GOLD } from "@/lib/site";
 import { getDict, type Lang } from "@/lib/i18n";
 
+const STACK = ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Supabase", "Stripe", "AI chat"];
+
 /** Who builds the site and what every site promises, in plain terms. */
 export default function AboutSection({ lang }: { lang: Lang }) {
   const t = getDict(lang).about;
@@ -44,6 +46,14 @@ export default function AboutSection({ lang }: { lang: Lang }) {
                 {t.statement}
               </h2>
               <p className="mt-8 max-w-xl text-base leading-relaxed text-slate-600">{t.body}</p>
+              <h3 className="mt-8 text-sm font-semibold text-slate-900">{t.builtWith}</h3>
+              <ul dir="ltr" className={`mt-3 flex flex-wrap gap-2 ${lang === "ar" ? "justify-end" : ""}`}>
+                {STACK.map((name) => (
+                  <li key={name} className="rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-700">
+                    {name}
+                  </li>
+                ))}
+              </ul>
               <Link
                 href={`/${lang}#demos`}
                 className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
